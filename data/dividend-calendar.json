@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T18:54:03.795Z",
+  "generatedAt": "2026-11-28T17:29:15.340Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -17,7 +17,7 @@
       "id": "TWSE_OPENAPI_TWT48U_ALL",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
       "status": "ok",
-      "rows": 14
+      "rows": 18
     }
   ],
   "warnings": [],
@@ -5915,6 +5915,18 @@
       "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
     {
+      "symbol": "2236",
+      "name": "百達-KY",
+      "market": "TWSE",
+      "securityType": "stock",
+      "exDate": "2026-12-11",
+      "recordDate": "",
+      "expectedPayDate": "",
+      "perShare": 0.386678,
+      "source": "TWSE_OPENAPI_TWT48U_ALL",
+      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
+    },
+    {
       "symbol": "6994",
       "name": "富威電力",
       "market": "TWSE",
@@ -5923,6 +5935,18 @@
       "recordDate": "",
       "expectedPayDate": "",
       "perShare": 0.6067,
+      "source": "TWSE_OPENAPI_TWT48U_ALL",
+      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
+    },
+    {
+      "symbol": "01010T",
+      "name": "京城樂富R1",
+      "market": "TWSE",
+      "securityType": "stock",
+      "exDate": "2026-12-17",
+      "recordDate": "",
+      "expectedPayDate": "",
+      "perShare": 0.090146,
       "source": "TWSE_OPENAPI_TWT48U_ALL",
       "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
