@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T17:44:16.728Z",
+  "generatedAt": "2026-11-30T22:26:19.468Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -10,17 +10,22 @@
     {
       "id": "TWSE_ETFORTUNE",
       "url": "https://www.twse.com.tw/zh/ETFortune/dividendList",
-      "status": "ok",
-      "rows": 482
+      "status": "fallback",
+      "rows": 481
     },
     {
       "id": "TWSE_OPENAPI_TWT48U_ALL",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
       "status": "ok",
-      "rows": 18
+      "rows": 19
     }
   ],
-  "warnings": [],
+  "warnings": [
+    {
+      "source": "TWSE_ETFORTUNE",
+      "error": "This operation was aborted"
+    }
+  ],
   "items": [
     {
       "symbol": "00946",
@@ -5742,7 +5747,7 @@
       "exDate": "2026-12-02",
       "recordDate": "2026-12-08",
       "expectedPayDate": "2026-12-29",
-      "perShare": null,
+      "perShare": 0.138,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5947,6 +5952,18 @@
       "recordDate": "",
       "expectedPayDate": "",
       "perShare": 0.090146,
+      "source": "TWSE_OPENAPI_TWT48U_ALL",
+      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
+    },
+    {
+      "symbol": "8070",
+      "name": "長華*",
+      "market": "TWSE",
+      "securityType": "stock",
+      "exDate": "2026-12-17",
+      "recordDate": "",
+      "expectedPayDate": "",
+      "perShare": 0.8,
       "source": "TWSE_OPENAPI_TWT48U_ALL",
       "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
