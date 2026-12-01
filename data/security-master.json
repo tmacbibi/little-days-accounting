@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T22:55:01.622Z",
+  "generatedAt": "2026-12-01T13:28:53.186Z",
   "sourceStatus": {
-    "TWSE": "stale: twse.com.tw MI_INDEX 2026-11-30 < expected 2026-12-01",
-    "TPEx": "stale: tpex.org.tw mainboard_quotes 2026-11-30 < expected 2026-12-01"
+    "TWSE": "ok: twse.com.tw MI_INDEX",
+    "TPEx": "ok: tpex.org.tw mainboard_quotes"
   },
   "marketTradeDates": {
-    "TWSE": "2026-11-30",
-    "TPEx": "2026-11-30"
+    "TWSE": "2026-12-01",
+    "TPEx": "2026-12-01"
   },
   "marketFreshness": {
-    "TWSE": "stale",
-    "TPEx": "stale"
+    "TWSE": "fresh",
+    "TPEx": "fresh"
   },
   "items": [
     {
@@ -2039,6 +2039,18 @@
     {
       "symbol": "009833",
       "name": "野村韓國科技30",
+      "market": "TWSE",
+      "securityType": "etf"
+    },
+    {
+      "symbol": "009834",
+      "name": "貝萊德世界黃金",
+      "market": "TWSE",
+      "securityType": "etf"
+    },
+    {
+      "symbol": "009835",
+      "name": "貝萊德世界礦業",
       "market": "TWSE",
       "securityType": "etf"
     },
@@ -76325,6 +76337,12 @@
     {
       "symbol": "7869",
       "name": "宏于電機",
+      "market": "TPEx",
+      "securityType": "stock"
+    },
+    {
+      "symbol": "7889",
+      "name": "騰勢",
       "market": "TPEx",
       "securityType": "stock"
     },
