@@ -210,6 +210,14 @@ function taipeiDateString(now=new Date()) {
   const map = Object.fromEntries(parts.map(p => [p.type,p.value]));
   return `${map.year}-${map.month}-${map.day}`;
 }
+// Official TWSE/TPEx close data is normally published around 14:00-15:00 Taipei time.
+// Before this hour, today's close cannot exist yet, so the reference day is yesterday.
+export const CLOSE_DATA_READY_HOUR = 15;
+export function closeDataReferenceDate(now=new Date()) {
+  const hour = Number(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Taipei',hour:'2-digit',hourCycle:'h23'}).format(now));
+  const today = taipeiDateString(now);
+  return hour < CLOSE_DATA_READY_HOUR ? minusDays(today, 1) : today;
+}
 function compactDate(iso){ return String(iso).replace(/-/g,''); }
 function minusDays(iso, days){ const d=new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate()-days); return d.toISOString().slice(0,10); }
 function latestDate(items){ return (items||[]).map(x=>x?.date).filter(Boolean).sort().at(-1)||''; }
@@ -242,7 +250,9 @@ export function expectedTradeDateFromClosures(today, closedDates=new Set()) {
 }
 
 async function fetchExpectedTradeDate(now=new Date()) {
-  const today = taipeiDateString(now);
+  // GitHub scheduled runs can be delayed by many hours (often past Taipei midnight),
+  // so expect the latest trading day whose close data should already be published.
+  const today = closeDataReferenceDate(now);
   try {
     const schedule = await fetchJsonWithRetry(SOURCES.HOLIDAY_SCHEDULE, {
       attempts:2, timeoutMs:12000, headers:{referer:'https://www.twse.com.tw/'}

@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict';
 import {
   normalizeDate, parseTPEx, parseTWSEReport, parseTWSEReportIndex, parseTPExIndex,
-  parseHolidaySchedule, expectedTradeDateFromClosures, fetchJsonWithRetry, mergeMarketSnapshots
+  parseHolidaySchedule, expectedTradeDateFromClosures, fetchJsonWithRetry, mergeMarketSnapshots,
+  closeDataReferenceDate
 } from './update-market-data.mjs';
+
+// Delayed GitHub cron runs land after Taipei midnight; today's close is not published yet.
+assert.equal(closeDataReferenceDate(new Date('2026-11-30T22:55:00Z')),'2026-11-30','06:55 Taipei should reference previous day');
+assert.equal(closeDataReferenceDate(new Date('2026-12-01T06:59:00Z')),'2026-11-30','14:59 Taipei should still reference previous day');
+assert.equal(closeDataReferenceDate(new Date('2026-12-01T07:47:00Z')),'2026-12-01','15:47 Taipei should reference today');
+assert.equal(closeDataReferenceDate(new Date('2026-12-01T15:59:00Z')),'2026-12-01','23:59 Taipei should reference today');
+// Monday 06:55 Taipei → reference Sunday → roll back to Friday.
+assert.equal(expectedTradeDateFromClosures(closeDataReferenceDate(new Date('2026-11-29T22:55:00Z')),new Set()),'2026-11-27');
 
 assert.equal(normalizeDate('20260917'),'2026-09-17');
 assert.equal(normalizeDate('1150917'),'2026-09-17');
