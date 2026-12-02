@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T22:26:19.468Z",
+  "generatedAt": "2026-12-02T06:49:37.882Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -10,22 +10,17 @@
     {
       "id": "TWSE_ETFORTUNE",
       "url": "https://www.twse.com.tw/zh/ETFortune/dividendList",
-      "status": "fallback",
-      "rows": 481
+      "status": "ok",
+      "rows": 517
     },
     {
       "id": "TWSE_OPENAPI_TWT48U_ALL",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
       "status": "ok",
-      "rows": 19
+      "rows": 21
     }
   ],
-  "warnings": [
-    {
-      "source": "TWSE_ETFORTUNE",
-      "error": "This operation was aborted"
-    }
-  ],
+  "warnings": [],
   "items": [
     {
       "symbol": "00946",
@@ -5704,18 +5699,6 @@
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
     {
-      "symbol": "2543",
-      "name": "皇昌",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-11-30",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 0.5,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
       "symbol": "00939",
       "name": "統一台灣高息動能",
       "market": "TWSE",
@@ -5759,7 +5742,7 @@
       "exDate": "2026-12-03",
       "recordDate": "2026-12-09",
       "expectedPayDate": "2026-12-30",
-      "perShare": null,
+      "perShare": 0.058,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5771,7 +5754,7 @@
       "exDate": "2026-12-03",
       "recordDate": "2026-12-09",
       "expectedPayDate": "2026-12-30",
-      "perShare": null,
+      "perShare": 0.067,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5783,7 +5766,7 @@
       "exDate": "2026-12-03",
       "recordDate": "2026-12-09",
       "expectedPayDate": "2026-12-30",
-      "perShare": null,
+      "perShare": 0.053,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5944,6 +5927,378 @@
       "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
     {
+      "symbol": "00401A",
+      "name": "主動摩根台灣鑫收",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-14",
+      "recordDate": "2026-12-20",
+      "expectedPayDate": "2027-01-05",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00936",
+      "name": "台新永續高息中小",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-15",
+      "recordDate": "2026-12-21",
+      "expectedPayDate": "2027-01-06",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00962",
+      "name": "台新AI優息動能",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-15",
+      "recordDate": "2026-12-21",
+      "expectedPayDate": "2027-01-06",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00404A",
+      "name": "主動聯博動能50",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-11",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00730",
+      "name": "富邦臺灣優質高息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-12",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00881",
+      "name": "國泰台灣科技龍頭",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-12",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00896",
+      "name": "中信綠能及電動車",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00900",
+      "name": "富邦特選高股息30",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-12",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00915",
+      "name": "凱基優選高股息30",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00919",
+      "name": "群益台灣精選高息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00921",
+      "name": "兆豐龍頭等權重",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-06",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00926",
+      "name": "凱基全球菁英55",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00934",
+      "name": "中信成長高股息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00943",
+      "name": "兆豐電子高息等權",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-06",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00944",
+      "name": "野村趨勢動能高息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00945B",
+      "name": "凱基美國非投等債",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00952",
+      "name": "凱基台灣AI50",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00961",
+      "name": "FT臺灣永續高息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-12",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00963",
+      "name": "中信全球高股息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00964",
+      "name": "中信亞太高股息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00971",
+      "name": "野村美國研發龍頭",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00972",
+      "name": "野村日本動能高息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "009802",
+      "name": "富邦旗艦50",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-12",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "009803",
+      "name": "玉山市值動能50",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-08",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "009809",
+      "name": "富邦淨零ESG50",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-12",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00981A",
+      "name": "主動統一台股增長",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-11",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00981T",
+      "name": "平衡凱基雙核收息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00982D",
+      "name": "主動富邦動態入息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-12",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00983D",
+      "name": "主動富邦複合收益",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-12",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00991B",
+      "name": "貝萊德A級公司債",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00999A",
+      "name": "主動野村臺灣高息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-16",
+      "recordDate": "2026-12-22",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
       "symbol": "01010T",
       "name": "京城樂富R1",
       "market": "TWSE",
@@ -5968,6 +6323,42 @@
       "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
     {
+      "symbol": "00728",
+      "name": "第一金工業30",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-18",
+      "recordDate": "2026-12-26",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00918",
+      "name": "大華優利高填息30",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-18",
+      "recordDate": "2026-12-26",
+      "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00713",
+      "name": "元大台灣高息低波",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-21",
+      "recordDate": "2026-12-27",
+      "expectedPayDate": "2027-01-11",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
       "symbol": "1817",
       "name": "凱撒衛",
       "market": "TWSE",
@@ -5978,6 +6369,18 @@
       "perShare": 1.8,
       "source": "TWSE_OPENAPI_TWT48U_ALL",
       "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
+    },
+    {
+      "symbol": "00907",
+      "name": "永豐優息存股",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-23",
+      "recordDate": "2026-12-29",
+      "expectedPayDate": "2027-01-19",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
     {
       "symbol": "1707",
