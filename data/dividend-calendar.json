@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T06:49:37.882Z",
+  "generatedAt": "2026-12-03T11:25:31.534Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -11,7 +11,7 @@
       "id": "TWSE_ETFORTUNE",
       "url": "https://www.twse.com.tw/zh/ETFortune/dividendList",
       "status": "ok",
-      "rows": 517
+      "rows": 521
     },
     {
       "id": "TWSE_OPENAPI_TWT48U_ALL",
@@ -5826,7 +5826,7 @@
       "exDate": "2026-12-08",
       "recordDate": "2026-12-14",
       "expectedPayDate": "2027-01-05",
-      "perShare": null,
+      "perShare": 0.06,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6294,6 +6294,54 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00710B",
+      "name": "復華彭博非投等債",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-17",
+      "recordDate": "2026-12-23",
+      "expectedPayDate": "2027-01-14",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00711B",
+      "name": "復華彭博新興債",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-17",
+      "recordDate": "2026-12-23",
+      "expectedPayDate": "2027-01-14",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00712",
+      "name": "復華富時不動產",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-17",
+      "recordDate": "2026-12-23",
+      "expectedPayDate": "2027-01-14",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00929",
+      "name": "復華台灣科技優息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2026-12-17",
+      "recordDate": "2026-12-23",
+      "expectedPayDate": "2027-01-14",
       "perShare": null,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
