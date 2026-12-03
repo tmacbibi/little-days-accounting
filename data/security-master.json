@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T07:17:18.964Z",
+  "generatedAt": "2026-12-03T09:26:49.071Z",
   "sourceStatus": {
     "TWSE": "ok: twse.com.tw MI_INDEX",
-    "TPEx": "stale: tpex.org.tw mainboard_quotes 2026-12-01 < expected 2026-12-02"
+    "TPEx": "ok: tpex.org.tw mainboard_quotes"
   },
   "marketTradeDates": {
-    "TWSE": "2026-12-02",
-    "TPEx": "2026-12-01"
+    "TWSE": "2026-12-03",
+    "TPEx": "2026-12-03"
   },
   "marketFreshness": {
     "TWSE": "fresh",
-    "TPEx": "stale"
+    "TPEx": "fresh"
   },
   "items": [
     {
