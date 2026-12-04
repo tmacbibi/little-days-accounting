@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T11:25:31.534Z",
+  "generatedAt": "2026-12-04T17:53:43.758Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -6355,6 +6355,18 @@
       "recordDate": "",
       "expectedPayDate": "",
       "perShare": 0.090146,
+      "source": "TWSE_OPENAPI_TWT48U_ALL",
+      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
+    },
+    {
+      "symbol": "3040",
+      "name": "遠見",
+      "market": "TWSE",
+      "securityType": "stock",
+      "exDate": "2026-12-17",
+      "recordDate": "",
+      "expectedPayDate": "",
+      "perShare": 3.5,
       "source": "TWSE_OPENAPI_TWT48U_ALL",
       "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
