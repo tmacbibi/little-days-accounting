@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T17:49:25.441Z",
+  "generatedAt": "2026-12-07T22:46:14.331Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -17,7 +17,7 @@
       "id": "TWSE_OPENAPI_TWT48U_ALL",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
       "status": "ok",
-      "rows": 21
+      "rows": 16
     }
   ],
   "warnings": [],
@@ -5771,30 +5771,6 @@
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
     {
-      "symbol": "020038",
-      "name": "元大ESG配息N",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-03",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 0.491,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
-      "symbol": "1437",
-      "name": "勤益控",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-03",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 0.624652,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
       "symbol": "3701",
       "name": "大眾控",
       "market": "TWSE",
@@ -6427,6 +6403,18 @@
       "recordDate": "",
       "expectedPayDate": "",
       "perShare": 1.8,
+      "source": "TWSE_OPENAPI_TWT48U_ALL",
+      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
+    },
+    {
+      "symbol": "5306",
+      "name": "桂盟",
+      "market": "TWSE",
+      "securityType": "stock",
+      "exDate": "2026-12-21",
+      "recordDate": "",
+      "expectedPayDate": "",
+      "perShare": 1.247762,
       "source": "TWSE_OPENAPI_TWT48U_ALL",
       "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
