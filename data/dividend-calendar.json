@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T22:46:14.331Z",
+  "generatedAt": "2026-12-08T21:18:19.576Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -5850,7 +5850,7 @@
       "exDate": "2026-12-10",
       "recordDate": "2026-12-16",
       "expectedPayDate": "2027-01-04",
-      "perShare": null,
+      "perShare": 0.06,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
