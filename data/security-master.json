@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T21:35:14.936Z",
+  "generatedAt": "2026-12-09T22:45:52.376Z",
   "sourceStatus": {
     "TWSE": "ok: twse.com.tw MI_INDEX",
     "TPEx": "ok: tpex.org.tw mainboard_quotes"
   },
   "marketTradeDates": {
-    "TWSE": "2026-12-08",
-    "TPEx": "2026-12-08"
+    "TWSE": "2026-12-09",
+    "TPEx": "2026-12-09"
   },
   "marketFreshness": {
     "TWSE": "fresh",
@@ -125,6 +125,18 @@
     {
       "symbol": "00420A",
       "name": "主動野村亞洲科技",
+      "market": "TWSE",
+      "securityType": "etf"
+    },
+    {
+      "symbol": "00421A",
+      "name": "主動摩根日本鑫收",
+      "market": "TWSE",
+      "securityType": "etf"
+    },
+    {
+      "symbol": "00422A",
+      "name": "主動摩根歐洲鑫收",
       "market": "TWSE",
       "securityType": "etf"
     },
