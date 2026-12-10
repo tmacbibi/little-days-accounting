@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T21:18:19.576Z",
+  "generatedAt": "2026-12-10T00:00:21.083Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -10,17 +10,22 @@
     {
       "id": "TWSE_ETFORTUNE",
       "url": "https://www.twse.com.tw/zh/ETFortune/dividendList",
-      "status": "ok",
-      "rows": 521
+      "status": "fallback",
+      "rows": 520
     },
     {
       "id": "TWSE_OPENAPI_TWT48U_ALL",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
       "status": "ok",
-      "rows": 16
+      "rows": 19
     }
   ],
-  "warnings": [],
+  "warnings": [
+    {
+      "source": "TWSE_ETFORTUNE",
+      "error": "HTTP 404"
+    }
+  ],
   "items": [
     {
       "symbol": "00946",
@@ -5771,30 +5776,6 @@
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
     {
-      "symbol": "3701",
-      "name": "大眾控",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-04",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 0.199892,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
-      "symbol": "7780",
-      "name": "大研生醫*",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-04",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 0.141372,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
       "symbol": "00400A",
       "name": "主動國泰動能高息",
       "market": "TWSE",
@@ -6030,7 +6011,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-06",
-      "perShare": null,
+      "perShare": 0.8,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6066,7 +6047,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-06",
-      "perShare": null,
+      "perShare": 0.22,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6429,6 +6410,30 @@
       "perShare": null,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "2474",
+      "name": "可成",
+      "market": "TWSE",
+      "securityType": "stock",
+      "exDate": "2026-12-23",
+      "recordDate": "",
+      "expectedPayDate": "",
+      "perShare": 3.321435,
+      "source": "TWSE_OPENAPI_TWT48U_ALL",
+      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
+    },
+    {
+      "symbol": "2753",
+      "name": "八方雲集",
+      "market": "TWSE",
+      "securityType": "stock",
+      "exDate": "2026-12-23",
+      "recordDate": "",
+      "expectedPayDate": "",
+      "perShare": 4.95238,
+      "source": "TWSE_OPENAPI_TWT48U_ALL",
+      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
     {
       "symbol": "1707",
