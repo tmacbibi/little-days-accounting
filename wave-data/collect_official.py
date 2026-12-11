@@ -5,8 +5,9 @@ root=Path(tempfile.mkdtemp(prefix='wave-official-'))
 repo=Path(__file__).resolve().parent
 url='https://www.tpex.org.tw/web/stock/aftertrading/DAILY_CLOSE_quotes/stk_quote_result.php?l=zh-tw&o=data'
 def fetch(url,path):
- r=subprocess.run(['curl','--fail','--location','--max-redirs','2','--silent','--show-error','--max-time','45',url,'-o',str(path)],capture_output=True,text=True)
- if r.returncode:raise RuntimeError('Official download failed: '+url)
+ # Retry transient TPEx errors; a single failed request used to fail the whole run.
+ r=subprocess.run(['curl','--fail','--location','--max-redirs','2','--silent','--show-error','--max-time','45','--retry','2','--retry-delay','15','--retry-all-errors',url,'-o',str(path)],capture_output=True,text=True)
+ if r.returncode:raise RuntimeError(f'Official download failed (curl exit {r.returncode}): {url}\n{r.stderr.strip()}')
 fetch(url,root/'quotes.csv')
 def date(s):
  a=re.findall(r'\d+',str(s))
@@ -42,7 +43,13 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
  list(pool.map(lambda item:fetch(item[1],root/(item[0]+'.json')),urls.items()))
 (root/'provenance.json').write_text(json.dumps({'retrievedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'urls':urls}))
 raw={k:json.loads((root/(k+'.json')).read_text()) for k in ['attention','warning','disposal','actions']}
-for k in ['attention','warning','disposal']:assert max(date(r['Date']) for r in raw[k])==as_of
+# Latest announcement date in each risk list. Warning and disposal lists often have no entry
+# dated today, so only the attention list (populated every trading day) proves the batch is current.
+latest={k:max((date(r['Date']) for r in raw[k]),default='') for k in ['attention','warning','disposal']}
+print('Source dates:',json.dumps({'quotes':as_of,**latest}))
+if any(v>as_of for v in latest.values()) or latest['attention']!=as_of:
+ print(f"::warning::TPEx risk lists are not aligned with quotes {as_of} yet ({json.dumps(latest)}); skipped without changes, next run will retry")
+ raise SystemExit(0)
 d=raw['actions'];assert d['stat'].lower()=='ok' and d['date']==start.strftime('%Y%m%d')+'~'+day.strftime('%Y%m%d') and d['tables'][0]['totalCount']==len(d['tables'][0]['data'])
 events=[{'code':r[1],'date':date(r[0]),'factor':n(r[4])/n(r[3]),'kind':r[8]} for r in d['tables'][0]['data'] if n(r[3]) and n(r[4])]
 disposal=[]
@@ -50,7 +57,7 @@ for r in raw['disposal']:
  p=re.findall(r'\d{3}/\d{1,2}/\d{1,2}|\d{7}',r['DispositionPeriod']);assert len(p)==2
  disposal.append({'code':r['SecuritiesCompanyCode'],'start':date(p[0]),'end':date(p[1])})
 provenance=json.loads((root/'provenance.json').read_text());provenance['urls']['quotes']='https://www.tpex.org.tw/web/stock/aftertrading/DAILY_CLOSE_quotes/stk_quote_result.php?l=zh-tw&o=data';provenance['hashes']={k:hashlib.sha256((root/'quotes.csv' if k=='quotes' else root/(k+'.json')).read_bytes()).hexdigest() for k in provenance['urls']}
-data={'asOf':as_of,'provenance':provenance,'quotes':quotes,'risk':{'verified':True,'asOf':as_of,'attention':[r['SecuritiesCompanyCode'] for r in raw['attention'] if date(r['Date'])==as_of],'warning':[r['SecuritiesCompanyCode'] for r in raw['warning'] if date(r['Date'])==as_of],'disposal':disposal,'sources':[provenance['urls'][k] for k in ['attention','warning','disposal']],'backup':True},'actions':{'verified':True,'fromDate':start.isoformat(),'asOf':as_of,'events':events,'source':'櫃買中心除權除息計算結果表（官方資料轉存）','backup':True}}
+data={'asOf':as_of,'provenance':provenance,'quotes':quotes,'risk':{'verified':True,'asOf':as_of,'attention':[r['SecuritiesCompanyCode'] for r in raw['attention'] if date(r['Date'])==as_of],'warning':[r['SecuritiesCompanyCode'] for r in raw['warning'] if date(r['Date'])==as_of],'disposal':disposal,'sourceDates':latest,'sources':[provenance['urls'][k] for k in ['attention','warning','disposal']],'backup':True},'actions':{'verified':True,'fromDate':start.isoformat(),'asOf':as_of,'events':events,'source':'櫃買中心除權除息計算結果表（官方資料轉存）','backup':True}}
 # Download short official histories for recent listings; insufficient history stays ineligible.
 short={}
 for q in quotes:
