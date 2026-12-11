@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T00:00:21.083Z",
+  "generatedAt": "2026-12-11T02:32:09.804Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -10,22 +10,17 @@
     {
       "id": "TWSE_ETFORTUNE",
       "url": "https://www.twse.com.tw/zh/ETFortune/dividendList",
-      "status": "fallback",
-      "rows": 520
+      "status": "ok",
+      "rows": 521
     },
     {
       "id": "TWSE_OPENAPI_TWT48U_ALL",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
       "status": "ok",
-      "rows": 19
+      "rows": 17
     }
   ],
-  "warnings": [
-    {
-      "source": "TWSE_ETFORTUNE",
-      "error": "HTTP 404"
-    }
-  ],
+  "warnings": [],
   "items": [
     {
       "symbol": "00946",
@@ -5788,42 +5783,6 @@
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
     {
-      "symbol": "4414",
-      "name": "如興",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-08",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 0.00915,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
-      "symbol": "4912",
-      "name": "聯德控股-KY",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-08",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 1,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
-      "symbol": "6277",
-      "name": "宏正",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-08",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 2.3,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
       "symbol": "00940",
       "name": "元大台灣價值高息",
       "market": "TWSE",
@@ -5891,7 +5850,7 @@
       "exDate": "2026-12-14",
       "recordDate": "2026-12-20",
       "expectedPayDate": "2027-01-05",
-      "perShare": null,
+      "perShare": 0.133,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6444,6 +6403,18 @@
       "recordDate": "",
       "expectedPayDate": "",
       "perShare": 1.9,
+      "source": "TWSE_OPENAPI_TWT48U_ALL",
+      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
+    },
+    {
+      "symbol": "7631",
+      "name": "聚賢研發-創",
+      "market": "TWSE",
+      "securityType": "stock",
+      "exDate": "2026-12-30",
+      "recordDate": "",
+      "expectedPayDate": "",
+      "perShare": 1.986552,
       "source": "TWSE_OPENAPI_TWT48U_ALL",
       "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     }
