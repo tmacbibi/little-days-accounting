@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T00:47:14.280Z",
+  "generatedAt": "2026-12-15T06:31:49.739Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -17,7 +17,7 @@
       "id": "TWSE_OPENAPI_TWT48U_ALL",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
       "status": "ok",
-      "rows": 20
+      "rows": 43
     }
   ],
   "warnings": [],
@@ -5795,30 +5795,6 @@
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
     {
-      "symbol": "2330",
-      "name": "台積電",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-10",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 7.000001,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
-      "symbol": "6438",
-      "name": "迅得",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-10",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 3,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
       "symbol": "2236",
       "name": "百達-KY",
       "market": "TWSE",
@@ -5886,7 +5862,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-11",
-      "perShare": null,
+      "perShare": 0.3,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5898,7 +5874,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-12",
-      "perShare": null,
+      "perShare": 0.12,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5922,7 +5898,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.3,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5934,7 +5910,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-12",
-      "perShare": null,
+      "perShare": 0.125,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5946,7 +5922,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.6,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5958,7 +5934,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 1.25,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5982,7 +5958,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 1.9,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -5994,7 +5970,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.4,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6018,7 +5994,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.109,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6030,7 +6006,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.097,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6042,7 +6018,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.12,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6054,7 +6030,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-12",
-      "perShare": null,
+      "perShare": 0.06,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6066,7 +6042,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.1,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6078,7 +6054,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.08,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6090,7 +6066,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 1,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6102,7 +6078,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.22,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6114,7 +6090,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-12",
-      "perShare": null,
+      "perShare": 0.189,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6126,7 +6102,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-08",
-      "perShare": null,
+      "perShare": 0.19,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6138,7 +6114,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-12",
-      "perShare": null,
+      "perShare": 0.215,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6150,7 +6126,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-11",
-      "perShare": null,
+      "perShare": 0.16,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6162,7 +6138,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.082,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6174,7 +6150,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-12",
-      "perShare": null,
+      "perShare": 0.052,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6186,7 +6162,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-12",
-      "perShare": null,
+      "perShare": 0.061,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6198,7 +6174,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.074,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6210,7 +6186,7 @@
       "exDate": "2026-12-16",
       "recordDate": "2026-12-22",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 0.132,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6403,6 +6379,18 @@
       "recordDate": "",
       "expectedPayDate": "",
       "perShare": 1.9,
+      "source": "TWSE_OPENAPI_TWT48U_ALL",
+      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
+    },
+    {
+      "symbol": "2247",
+      "name": "汎德永業",
+      "market": "TWSE",
+      "securityType": "stock",
+      "exDate": "2026-12-30",
+      "recordDate": "",
+      "expectedPayDate": "",
+      "perShare": 5,
       "source": "TWSE_OPENAPI_TWT48U_ALL",
       "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
