@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T07:05:42.265Z",
+  "generatedAt": "2026-12-16T03:12:53.153Z",
   "sourceStatus": {
     "TWSE": "ok: twse.com.tw MI_INDEX",
-    "TPEx": "stale: tpex.org.tw mainboard_quotes 2026-12-14 < expected 2026-12-15"
+    "TPEx": "ok: tpex.org.tw mainboard_quotes"
   },
   "marketTradeDates": {
     "TWSE": "2026-12-15",
-    "TPEx": "2026-12-14"
+    "TPEx": "2026-12-15"
   },
   "marketFreshness": {
     "TWSE": "fresh",
-    "TPEx": "stale"
+    "TPEx": "fresh"
   },
   "items": [
     {
@@ -2239,6 +2239,12 @@
       "name": "主動安聯台灣",
       "market": "TWSE",
       "securityType": "etf"
+    },
+    {
+      "symbol": "00993B",
+      "name": "匯理A級公司債",
+      "market": "TPEx",
+      "securityType": "bond-etf"
     },
     {
       "symbol": "00994A",
