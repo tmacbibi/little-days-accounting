@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T04:16:22.050Z",
+  "generatedAt": "2026-12-16T19:25:04.301Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -11,7 +11,7 @@
       "id": "TWSE_ETFORTUNE",
       "url": "https://www.twse.com.tw/zh/ETFortune/dividendList",
       "status": "ok",
-      "rows": 522
+      "rows": 524
     },
     {
       "id": "TWSE_OPENAPI_TWT48U_ALL",
@@ -6270,7 +6270,7 @@
       "exDate": "2026-12-18",
       "recordDate": "2026-12-26",
       "expectedPayDate": "2027-01-13",
-      "perShare": null,
+      "perShare": 1.55,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6390,6 +6390,30 @@
       "exDate": "2027-01-04",
       "recordDate": "2027-01-10",
       "expectedPayDate": "2027-01-28",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00939",
+      "name": "統一台灣高息動能",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2027-01-04",
+      "recordDate": "2027-01-10",
+      "expectedPayDate": "2027-01-26",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00984D",
+      "name": "主動聯博全球非投",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2027-01-04",
+      "recordDate": "2027-01-10",
+      "expectedPayDate": "2027-01-26",
       "perShare": null,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
