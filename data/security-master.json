@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T19:39:37.608Z",
+  "generatedAt": "2026-12-17T14:38:06.073Z",
   "sourceStatus": {
     "TWSE": "ok: twse.com.tw MI_INDEX",
     "TPEx": "ok: tpex.org.tw mainboard_quotes"
   },
   "marketTradeDates": {
-    "TWSE": "2026-12-16",
-    "TPEx": "2026-12-16"
+    "TWSE": "2026-12-17",
+    "TPEx": "2026-12-17"
   },
   "marketFreshness": {
     "TWSE": "fresh",
@@ -76512,6 +76512,12 @@
       "symbol": "8054",
       "name": "安國",
       "market": "TPEx",
+      "securityType": "stock"
+    },
+    {
+      "symbol": "8058",
+      "name": "耐特",
+      "market": "TWSE",
       "securityType": "stock"
     },
     {
