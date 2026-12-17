@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T19:25:04.301Z",
+  "generatedAt": "2026-12-17T15:45:56.802Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -11,7 +11,7 @@
       "id": "TWSE_ETFORTUNE",
       "url": "https://www.twse.com.tw/zh/ETFortune/dividendList",
       "status": "ok",
-      "rows": 524
+      "rows": 525
     },
     {
       "id": "TWSE_OPENAPI_TWT48U_ALL",
@@ -6282,7 +6282,7 @@
       "exDate": "2026-12-21",
       "recordDate": "2026-12-27",
       "expectedPayDate": "2027-01-11",
-      "perShare": null,
+      "perShare": 1.25,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6414,6 +6414,18 @@
       "exDate": "2027-01-04",
       "recordDate": "2027-01-10",
       "expectedPayDate": "2027-01-26",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00946",
+      "name": "群益科技高息成長",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2027-01-06",
+      "recordDate": "2027-01-12",
+      "expectedPayDate": "2027-01-29",
       "perShare": null,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
