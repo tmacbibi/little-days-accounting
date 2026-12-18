@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T16:04:29.071Z",
+  "generatedAt": "2026-12-18T14:25:46.860Z",
   "sourceStatus": {
     "TWSE": "ok: twse.com.tw MI_INDEX",
     "TPEx": "ok: tpex.org.tw mainboard_quotes"
   },
   "marketTradeDates": {
-    "TWSE": "2026-12-17",
-    "TPEx": "2026-12-17"
+    "TWSE": "2026-12-18",
+    "TPEx": "2026-12-18"
   },
   "marketFreshness": {
     "TWSE": "fresh",
@@ -8568,6 +8568,12 @@
       "symbol": "4564",
       "name": "元翎",
       "market": "TWSE",
+      "securityType": "stock"
+    },
+    {
+      "symbol": "4565",
+      "name": "宏偉",
+      "market": "TPEx",
       "securityType": "stock"
     },
     {
@@ -76233,6 +76239,12 @@
       "securityType": "stock"
     },
     {
+      "symbol": "7801",
+      "name": "華芸科技",
+      "market": "TPEx",
+      "securityType": "stock"
+    },
+    {
       "symbol": "7803",
       "name": "雲象科技-創",
       "market": "TWSE",
@@ -76347,6 +76359,12 @@
       "securityType": "stock"
     },
     {
+      "symbol": "7843",
+      "name": "英柏得",
+      "market": "TWSE",
+      "securityType": "stock"
+    },
+    {
       "symbol": "7848",
       "name": "騏億鑫",
       "market": "TPEx",
@@ -76365,6 +76383,12 @@
       "securityType": "stock"
     },
     {
+      "symbol": "7861",
+      "name": "貝爾威勒",
+      "market": "TWSE",
+      "securityType": "stock"
+    },
+    {
       "symbol": "7867",
       "name": "特力屋",
       "market": "TWSE",
@@ -76377,9 +76401,21 @@
       "securityType": "stock"
     },
     {
+      "symbol": "7872",
+      "name": "登豐",
+      "market": "TPEx",
+      "securityType": "stock"
+    },
+    {
       "symbol": "7889",
       "name": "騰勢",
       "market": "TPEx",
+      "securityType": "stock"
+    },
+    {
+      "symbol": "7901",
+      "name": "大大寬頻",
+      "market": "TWSE",
       "securityType": "stock"
     },
     {
