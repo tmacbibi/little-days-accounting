@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T15:12:43.514Z",
+  "generatedAt": "2026-12-21T18:52:33.938Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -11,7 +11,7 @@
       "id": "TWSE_ETFORTUNE",
       "url": "https://www.twse.com.tw/zh/ETFortune/dividendList",
       "status": "ok",
-      "rows": 526
+      "rows": 529
     },
     {
       "id": "TWSE_OPENAPI_TWT48U_ALL",
@@ -6318,7 +6318,7 @@
       "exDate": "2026-12-23",
       "recordDate": "2026-12-29",
       "expectedPayDate": "2027-01-19",
-      "perShare": null,
+      "perShare": 0.268,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6443,6 +6443,30 @@
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
     {
+      "symbol": "00953B",
+      "name": "群益優選非投等債",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2027-01-06",
+      "recordDate": "2027-01-12",
+      "expectedPayDate": "2027-01-29",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00985B",
+      "name": "群益ESG投等債0-5",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2027-01-06",
+      "recordDate": "2027-01-12",
+      "expectedPayDate": "2027-01-29",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
       "symbol": "00400A",
       "name": "主動國泰動能高息",
       "market": "TWSE",
@@ -6450,6 +6474,18 @@
       "exDate": "2027-01-07",
       "recordDate": "2027-01-13",
       "expectedPayDate": "2027-02-02",
+      "perShare": null,
+      "source": "TWSE_ETFORTUNE",
+      "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "00940",
+      "name": "元大台灣價值高息",
+      "market": "TWSE",
+      "securityType": "etf",
+      "exDate": "2027-01-07",
+      "recordDate": "2027-01-13",
+      "expectedPayDate": "2027-02-01",
       "perShare": null,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
