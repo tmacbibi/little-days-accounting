@@ -1,4 +1,4 @@
-export const APP_VERSION = '2.0.0-alpha.29';
+export const APP_VERSION = '2.0.0-alpha.30';
 export const MILEAGE_RATE = 8;
 export const MEAL_RATES = { breakfast: 120, lunch: 180, dinner: 180 };
 export const DEFAULT_START_LOCATION = '蘆洲';
@@ -11,7 +11,19 @@ export const PRESET_MILEAGE_ROUTES = [
   { endLocation: '杭州北路', km: 20 }
 ];
 
-export const EVENT_TYPES = ['雙北內開會或洽公','國內出差','會議餐飲','通話費補助','一般請款'];
+// 往返板橋高鐵站的里程：直接從蘆洲來回 20 km；先到公司再去 40 km。
+export const HSR_STATION_MILEAGE = [
+  { km: 20, label: '直接來回', route: '蘆洲來回板橋高鐵站' },
+  { km: 40, label: '先到公司', route: '蘆洲經公司來回板橋高鐵站' }
+];
+
+// 雙北以內沒有膳費；國內出差的迄點／出差地點若落在雙北，提醒使用者。
+const DOUBLE_TAIPEI_KEYWORDS = ['台北','臺北','新北','板橋','三重','新莊','中和','永和','土城','樹林','汐止','淡水','林口','泰山','五股','蘆洲','三峽','鶯歌','北投','士林','內湖','南港','大巨蛋'];
+export function isDoubleTaipei(...places) {
+  return places.some(p => DOUBLE_TAIPEI_KEYWORDS.some(k => String(p || '').includes(k)));
+}
+
+export const EVENT_TYPES =['雙北內開會或洽公','國內出差','會議餐飲','通話費補助','一般請款'];
 export const TRANSPORTS = ['自行開車','高鐵','計程車','無交通費'];
 export const EXPENSE_TYPES = ['停車費','計程車','實際餐費','會議餐食','會議飲料','宿費','其他','里程補助'];
 
@@ -67,10 +79,11 @@ export function calculateEvent(input) {
         ...((actualMealAmount > 0 || legacyActualMeal > 0) ? [{type:'實際餐費', summary:'實際餐費', amount:actualMealAmount + legacyActualMeal}] : []),
         ...expenses.filter(e => generalAllowedTravel.has(e.type) && e.type !== '實際餐費')
       ]
+    // 計程車／高鐵附加費用已併入上方 generalMainAmount（legacyTaxi / legacyHighSpeedRail），
+    // 這裡不可再列一次，否則雙北內、一般請款的計程車會被算兩次。
     : expenses.filter(e =>
         e.type !== '停車費' && e.type !== '里程補助' &&
-        !(input.transport === '高鐵' && e.type === '高鐵') &&
-        !(input.transport === '計程車' && e.type === '計程車')
+        e.type !== '高鐵' && e.type !== '計程車'
       );
 
   const generalMainAmount = isTravel ? 0 : mileage + parking + highSpeedRailFare + legacyHighSpeedRail + taxiFare + legacyTaxi;

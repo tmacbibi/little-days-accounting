@@ -2,7 +2,7 @@ import './updates.js';
 import { TRAVEL_PURPOSES, missingTravelFields } from './travel-fields.js';
 import { db, uid } from './db.js';
 import { isDeleted, mergeRows, eventViews } from './records.js';
-import { APP_VERSION, MILEAGE_RATE, EVENT_TYPES, TRANSPORTS, EXPENSE_TYPES, DEFAULT_START_LOCATION, PRESET_MILEAGE_ROUTES, normalizeExpense, calculateEvent, money } from './rules.js';
+import { APP_VERSION, MILEAGE_RATE, EVENT_TYPES, TRANSPORTS, EXPENSE_TYPES, DEFAULT_START_LOCATION, PRESET_MILEAGE_ROUTES, HSR_STATION_MILEAGE, isDoubleTaipei, normalizeExpense, calculateEvent, money } from './rules.js';
 import { html, esc, eventCard, emptyState } from './ui.js';
 import { exportBackup, importBackup } from './backup.js';
 import { getBridgeUrl, setBridgeUrl, getBridgeKey, setBridgeKey, testBridge } from './drive.js';
@@ -133,7 +133,7 @@ function newPage() {
       <div class="form-section"><h2>交通</h2>
         <label>交通方式<select name="transport">${TRANSPORTS.map(v=>`<option ${e.transport===v?'selected':''}>${v}</option>`).join('')}</select></label>
         <div class="self-drive ${e.transport==='自行開車'?'':'hidden'}"><div class="two-col"><label>總公里數<input name="km" type="number" inputmode="decimal" value="${esc(e.km||'')}"></label><label>停車費<input name="parking" type="number" inputmode="numeric" value="${esc(e.parking||'')}"></label></div><div class="mileage-suggestions"><div class="mileage-suggestion-head"><span>常用來回里程</span><small>依過往輸入＋預設值，可點一下帶入</small></div><div class="mileage-chips">${mileageOptions.map(item=>`<button type="button" class="mileage-chip" data-mileage-end="${esc(item.endLocation)}" data-mileage-km="${item.km}"><b>${esc(item.endLocation)}</b><span>${item.km} km</span><small>${item.source}</small></button>`).join('')}</div></div></div>
-        <div class="high-speed-rail ${e.transport==='高鐵'?'':'hidden'}"><label>高鐵票價<input name="highSpeedRailFare" type="number" inputmode="numeric" min="0" value="${esc(e.highSpeedRailFare||'')}" placeholder="請輸入實際票價"></label></div>
+        <div class="high-speed-rail ${e.transport==='高鐵'?'':'hidden'}"><label>高鐵票價<input name="highSpeedRailFare" type="number" inputmode="numeric" min="0" value="${esc(e.highSpeedRailFare||'')}" placeholder="請輸入實際票價"></label><div class="mileage-suggestions"><div class="mileage-suggestion-head"><span>往返板橋高鐵站里程</span><small>點一下加入或更新「里程補助」</small></div><div class="mileage-chips">${HSR_STATION_MILEAGE.map(item=>`<button type="button" class="mileage-chip" data-hsr-mileage="${item.km}"><b>${item.label}</b><span>${item.km} km</span><small>${money(item.km*MILEAGE_RATE)}</small></button>`).join('')}</div></div></div>
         <div class="taxi-fare ${e.transport==='計程車'?'':'hidden'}"><label>計程車費<input name="taxiFare" type="number" inputmode="numeric" min="0" value="${esc(e.taxiFare||'')}" placeholder="請輸入實際車資"></label></div>
       </div>
       <div class="form-section travel-only ${e.eventType==='國內出差'?'':'hidden'}"><h2>出差膳費</h2>
@@ -142,7 +142,7 @@ function newPage() {
         <div class="actual-meal ${e.mealMode==='實際餐費'?'':'hidden'}"><label>實際餐費金額<input name="actualMealAmount" type="number" inputmode="numeric" min="0" value="${esc(e.actualMealAmount||'')}" placeholder="請輸入實際餐費"></label></div>
       </div>
       <div class="form-section"><div class="section-head"><h2>其他費用</h2><button type="button" class="ghost" data-add-expense>＋新增</button></div>${expenseRows || '<p class="muted">沒有其他費用</p>'}</div>
-      <div class="preview-card"><span>預計請款</span><strong>${money(c.claimTotal)}</strong><div class="form-tags">${c.requiredForms.map(f=>`<span>${f}</span>`).join('') || '<span>尚未產生表單</span>'}</div>${c.overGeneralRows?'<p class="warning">一般請款超過 4 列，請拆分事件。</p>':''}</div>
+      <div class="preview-card"><span>預計請款</span><strong>${money(c.claimTotal)}</strong><div class="form-tags">${c.requiredForms.map(f=>`<span>${f}</span>`).join('') || '<span>尚未產生表單</span>'}</div>${c.overGeneralRows?'<p class="warning">一般請款超過 4 列，請拆分事件。</p>':''}${isTravel && e.mealMode==='定額膳費' && isDoubleTaipei(endLocation, e.travelLocation) ? '<p class="warning">迄點／出差地點看起來在雙北，雙北以內沒有膳費，請確認事件類型或膳費。</p>' : ''}</div>
       <button class="primary full" type="submit">${state.editing?.id ? '儲存修改' : '儲存為待請款'}</button>
     </form>
   `,state.editing?.id ? '編輯報帳' : '新增報帳');
@@ -357,6 +357,17 @@ function bind() {
     draft.km = Number(btn.dataset.mileageKm || 0);
     state.editing = draft;
     render();
+  }));
+  document.querySelectorAll('[data-hsr-mileage]').forEach(btn=>btn.addEventListener('click',()=>{
+    const draft=collectForm();
+    const preset=HSR_STATION_MILEAGE.find(item=>String(item.km)===btn.dataset.hsrMileage);
+    if(!preset) return;
+    const isStationRow=x=>x.type==='里程補助'&&/高鐵站/.test(String(x.route||x.note||''));
+    const row=normalizeExpense({type:'里程補助',km:preset.km,route:preset.route,note:''});
+    const index=(draft.expenses||[]).findIndex(isStationRow);
+    if(index>=0) draft.expenses[index]={...draft.expenses[index],...row};
+    else draft.expenses=[...(draft.expenses||[]),row];
+    state.editing=draft; render();
   }));
   document.querySelector('[data-add-expense]')?.addEventListener('click',()=>{ const draft=collectForm(); draft.expenses=[...(draft.expenses||[]),{type:'會議飲料',amount:'',note:''}]; state.editing=draft; render(); });
   document.querySelectorAll('[data-remove-expense]').forEach(btn=>btn.onclick=()=>{ const draft=collectForm(); draft.expenses.splice(Number(btn.dataset.removeExpense),1); state.editing=draft; render(); });
