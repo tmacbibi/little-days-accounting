@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T18:52:33.938Z",
+  "generatedAt": "2026-12-22T16:40:33.680Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -17,7 +17,7 @@
       "id": "TWSE_OPENAPI_TWT48U_ALL",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
       "status": "ok",
-      "rows": 46
+      "rows": 12
     }
   ],
   "warnings": [],
@@ -6213,42 +6213,6 @@
       "perShare": 0.38,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
-    },
-    {
-      "symbol": "01010T",
-      "name": "京城樂富R1",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-17",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 0.090146,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
-      "symbol": "3040",
-      "name": "遠見",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-17",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 3.5,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
-      "symbol": "8070",
-      "name": "長華*",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-17",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 0.8,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
     {
       "symbol": "00728",
