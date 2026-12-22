@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T19:28:48.842Z",
+  "generatedAt": "2026-12-22T15:18:53.929Z",
   "sourceStatus": {
     "TWSE": "ok: twse.com.tw MI_INDEX",
     "TPEx": "ok: tpex.org.tw mainboard_quotes"
   },
   "marketTradeDates": {
-    "TWSE": "2026-12-21",
-    "TPEx": "2026-12-21"
+    "TWSE": "2026-12-22",
+    "TPEx": "2026-12-22"
   },
   "marketFreshness": {
     "TWSE": "fresh",
@@ -76404,6 +76404,12 @@
       "symbol": "7872",
       "name": "登豐",
       "market": "TPEx",
+      "securityType": "stock"
+    },
+    {
+      "symbol": "7874",
+      "name": "禾碩康-KY",
+      "market": "TWSE",
       "securityType": "stock"
     },
     {
