@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T16:31:13.672Z",
+  "generatedAt": "2026-12-24T16:25:18.647Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -17,7 +17,7 @@
       "id": "TWSE_OPENAPI_TWT48U_ALL",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
       "status": "ok",
-      "rows": 10
+      "rows": 7
     }
   ],
   "warnings": [],
@@ -6249,30 +6249,6 @@
       "perShare": 1.25,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
-    },
-    {
-      "symbol": "1817",
-      "name": "凱撒衛",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-21",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 1.8,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
-    },
-    {
-      "symbol": "5306",
-      "name": "桂盟",
-      "market": "TWSE",
-      "securityType": "stock",
-      "exDate": "2026-12-21",
-      "recordDate": "",
-      "expectedPayDate": "",
-      "perShare": 1.247762,
-      "source": "TWSE_OPENAPI_TWT48U_ALL",
-      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     },
     {
       "symbol": "00907",
