@@ -28,10 +28,24 @@ def jget(u,**k):
     if 'TWT85U' in u:return [dict(Code='1004')]
     if 'TWT48U' in u:return [dict(Date='1151229',Code='1005'),dict(Date='1151228',Code='1006')]
 X.jget=jget
-(root/'live.json').write_text(json.dumps(dict(date='2026-12-22',final=True,finalAt='13:20:05',rule='A',nextSession='2026-12-23',rows=[dict(c='1007',n='甲',s=99,p=101,x=None),dict(c='1008',n='乙',s=98,p=101,x='處置股'),dict(c='1009',n='丙',s=97,p=101,x=None)])))
+RID=X.rules()['id']
+def lv(d,nx,en):(root/'live.json').write_text(json.dumps(dict(date=d,final=True,finalAt='13:20:05',rule=RID,nextSession=nx,enter=en,mkt=-.01,rows=[dict(c='1008',n='乙',s=99,p=101,x='處置股'),dict(c='1007',n='甲',s=98,p=101,x=None),dict(c='1009',n='丙',s=97,p=101,x=None)])))
+lv('2026-12-22','2026-12-23',True)
 X.eod(root,60);p=json.loads((root/'prep.json').read_text());assert p['asOf']=='2026-12-24' and p['forSession']=='2026-12-28' and p['nextSession']=='2026-12-29',p['forSession']
 assert p['blocked']=={'1002':'處置股','1004':'變更交易','1005':'隔日除權息'},p['blocked']
 s=p['stocks'];assert s['1010']['on60']==0 and s['1010']['amt20']==100000000 and p['sessions']==60
-t=json.loads((root/'track.json').read_text())['rows'];assert [x['c'] for x in t]==['1007','1009'] and t[0]['b']==101 and t[0]['s']==100 and abs(t[0]['r']-(100*(1-.000399-.003)/(101*1.000399)-1))<1e-5
-X.eod(root,60);assert len(json.loads((root/'track.json').read_text())['rows'])==2
+t=json.loads((root/'track.json').read_text())['rows'];assert [x['c'] for x in t]==['1007'],t
+# 每天 開100 高103 低98 收101、參考價100：收101買→目標102.5；次日換算後高 103 → 碰到目標
+assert t[0]['b']==101 and t[0]['t']==102.5 and t[0]['w']==2 or t[0]['w']==1,t
+net=lambda b,x:x*(1-.000399-.003)/(b*1.000399)-1
+assert abs(t[0]['r']-net(101,102.5))<1e-5 and abs(t[0]['o']-net(101,100))<1e-5,t
+lv('2026-12-21','2026-12-22',False);X.eod(root,60);assert len(json.loads((root/'track.json').read_text())['rows'])==1 and json.loads((root/'picks'/'2026-12-21.json').read_text())['picks']==[]
+lv('2026-12-24','2026-12-28',True);X.eod(root,60);assert len(json.loads((root/'track.json').read_text())['rows'])==1   # 還沒有下一天的價格
+# 盤中：大盤跌才進場
+R=X.rules();P=dict(asOf='2026-12-23',nextSession='2026-12-25',blocked={},stocks={str(1000+i):dict(n='x',c=100,amt20=1e9,on60=0) for i in range(1,60)})
+def fake(sign):X.poll=lambda codes,size=80:{c:dict(p=100+sign*(1+int(c)%3),y=100,o=100,h=104,l=96,v=5000000+int(c)*1000,ask=101,bid=100,up=110,dn=90,t='13:20:00',d='20261224') for c in codes}
+fake(-1);a=X.live_once(P,R,'2026-12-24');assert a['ok'] and a['enter'] is True and a['mkt']<0
+fake(1);assert X.live_once(P,R,'2026-12-24')['enter'] is False
+fake(-1);assert X.live_once({**P,'nextSession':'2026-12-28'},R,'2026-12-24')['enter'] is False   # 連假前空手
+assert X.ceil_tick(102.39)==102.5 and X.ceil_tick(49.92)==49.95 and X.ceil_tick(100)==100
 print('collector ok')

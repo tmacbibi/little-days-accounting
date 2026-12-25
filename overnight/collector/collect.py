@@ -78,6 +78,7 @@ def next_session(d,hol):
     return d
 def mean(a):return sum(a)/len(a) if a else None
 def tick(p):return .01 if p<10 else .05 if p<50 else .1 if p<100 else .5 if p<500 else 1 if p<1000 else 5
+def ceil_tick(p):t=tick(p);return round(-(-round(p/t,6)//1)*t,2)
 def build_prep(files,ex):
     """每檔股票到最近收盤日為止的底稿。ex: {(日期,代號):除權息參考價}"""
     days=[f.stem for f in files];data=[json.loads(f.read_text(encoding='utf-8')) for f in files];out={}
@@ -200,9 +201,11 @@ def live_once(prep,R,today,frozen=None):
                 if w and not r['x']:r['x']=w
             rows.append(r)
         return {**frozen,'at':at,'rows':rows}
-    rows,n=score(q,prep,R);ret=[x['p']/x['y']-1 for x in q.values()]
+    rows,n=score(q,prep,R);ret=[x['p']/x['y']-1 for x in q.values() if features(x)['amt']>R['minAmt'] and x['p']>=R['minPrice']]   # 與回測同定義：有量股等權平均
+    mkt=mean(ret);gap=(datetime.date.fromisoformat(prep['nextSession'])-datetime.date.fromisoformat(today)).days
+    enter=mkt is not None and mkt<R['enterMktBelow'] and gap<=R['maxGapDays']
     return dict(date=today,at=at,asked=len(codes),got=len(q),pool=n,ok=bool(rows) and len(q)>=.8*len(codes),final=False,prepAsOf=prep['asOf'],nextSession=prep['nextSession'],
-        mkt=round(mean(ret),4) if ret else None,rule=R['id'],rows=rows)
+        mkt=round(mkt,5) if ret else None,enter=enter,gap=gap,rule=R['id'],rows=rows)
 def live(root,publish):
     prep=json.loads((root/'prep.json').read_text(encoding='utf-8'));R=rules();today=now().date().isoformat()
     if now().weekday()>4 or today in closed():print('休市');return
@@ -219,24 +222,37 @@ def live(root,publish):
         print(r['at'],r['got'],'/',r['asked'],'final' if r['final'] else '','ok' if r['ok'] else '報價不足，不發布',flush=True)
         time.sleep(max(5,70-(time.time()-t0)))
 def track(root,R):
-    """紙上成績：用官方收盤價買、隔日官方開盤價賣，2.8 折。picks/ 由盤中定案名單存檔，事後不改。"""
+    """紙上成績（2.8 折）：官方收盤價買第一名；掛淨賺 target 的目標價，兩天內碰到就賣，第二天沒到用收盤價賣。
+    picks/ 由盤中定案名單存檔，事後不改。r=兩天賣法，o=隔天開盤就賣（對照）。"""
     pk=root/'picks';pk.mkdir(exist_ok=True);lf=root/'live.json'
     if lf.exists():
         r=json.loads(lf.read_text(encoding='utf-8'))
         if r.get('final') and not (pk/f"{r['date']}.json").exists():
-            gap=(datetime.date.fromisoformat(r['nextSession'])-datetime.date.fromisoformat(r['date'])).days
-            top=[dict(c=x['c'],n=x['n'],s=x['s'],p=x['p']) for x in r['rows'] if not x['x']][:R['K']] if gap<=R['maxGapDays'] else []
-            (pk/f"{r['date']}.json").write_text(json.dumps(dict(date=r['date'],finalAt=r['finalAt'],rule=r['rule'],next=r['nextSession'],picks=top),ensure_ascii=False),encoding='utf-8')
-    old={(t['d'],t['c']):t for t in (json.loads((root/'track.json').read_text(encoding='utf-8'))['rows'] if (root/'track.json').exists() else [])}
-    fee=.001425*.28
+            top=[dict(c=x['c'],n=x['n'],s=x['s'],p=x['p']) for x in r['rows'] if not x['x']][:R['K']] if r.get('enter') else []
+            (pk/f"{r['date']}.json").write_text(json.dumps(dict(date=r['date'],finalAt=r['finalAt'],rule=r['rule'],mkt=r['mkt'],enter=r.get('enter'),picks=top),ensure_ascii=False),encoding='utf-8')
+    tj=json.loads((root/'track.json').read_text(encoding='utf-8')) if (root/'track.json').exists() else {}
+    old={(t['d'],t['c']):t for t in tj.get('rows',[])} if tj.get('rule')==R['id'] else {}   # 換規則就重新開始記
+    fee=.001425*.28;net=lambda b,x:x*(1-fee-.003)/(b*(1+fee))-1
+    days=sorted(f.stem for f in (root/'daily').glob('*.json'));day=lambda d:json.loads((root/'daily'/f'{d}.json').read_text(encoding='utf-8'))
     for f in sorted(pk.glob('*.json')):
-        j=json.loads(f.read_text(encoding='utf-8'));a,b=root/'daily'/f"{j['date']}.json",root/'daily'/f"{j['next']}.json"
-        if not (a.exists() and b.exists()):continue
-        A,B=json.loads(a.read_text(encoding='utf-8')),json.loads(b.read_text(encoding='utf-8'))
+        j=json.loads(f.read_text(encoding='utf-8'))
+        if j['rule']!=R['id'] or j['date'] not in days or not j['picks']:continue
+        fw=[d for d in days if d>j['date']][:R['holdDays']];A=day(j['date'])
         for x in j['picks']:
-            if (j['date'],x['c']) in old or x['c'] not in A or x['c'] not in B:continue
-            buy,sell=A[x['c']][3],B[x['c']][0]
-            old[(j['date'],x['c'])]=dict(d=j['date'],c=x['c'],n=x['n'],b=buy,s=sell,r=round(sell*(1-fee-.003)/(buy*(1+fee))-1,5))
+            c=x['c'];k=(j['date'],c)
+            if (k in old and old[k].get('w')) or c not in A or not fw:continue
+            buy=A[c][3];tg=ceil_tick(buy*(1+R['target']+2*fee+.003));u=tick(tg);f1=1.;w=None;sell=None;o=None
+            for i,d in enumerate(fw,1):
+                y=day(d).get(c)
+                if not y:break
+                if i>1 and y[6]:f1*=prev/y[6]          # 第二天除權息：換回買進時的價格基準
+                op,hi,cl=y[0]*f1,y[1]*f1,y[3]*f1;prev=y[3]
+                if i==1:o=net(buy,op)
+                if op>=tg:sell,w=op,i
+                elif hi>=tg+u-1e-9:sell,w=tg,i
+                elif i==R['holdDays']:sell,w=cl,i+1
+                if w:break
+            if o is not None:old[k]=dict(d=j['date'],c=c,n=x['n'],b=buy,t=tg,s=round(sell,2) if w else None,w=w,r=round(net(buy,sell),5) if w else None,o=round(o,5))
     (root/'track.json').write_text(json.dumps(dict(rule=R['id'],asOf=now().isoformat(timespec='seconds'),rows=sorted(old.values(),key=lambda t:(t['d'],t['c']))),ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print('track',len(old))
 if __name__=='__main__':

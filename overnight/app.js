@@ -2,7 +2,7 @@ import * as C from './core.js';
 const $ = s => document.querySelector(s), KEY = 'overnight:v1';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const DATA = { api: 'https://api.github.com/repos/tmacbibi/little-days-accounting/contents/', raw: 'https://raw.githubusercontent.com/tmacbibi/little-days-accounting/overnight-live/' };
-const DEF = { trades: [], s: { disc: .28, minFee: 20, maxLot: 0, picks: 2 } };
+const DEF = { trades: [], s: { disc: .28, minFee: 20, maxLot: 0, tp: .01, hold: 2 } };
 let S = load(), live = null, trk = null, liveErr = '', R = null, hol = new Set(), holList = [], tab = 'today', loading = false;
 function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.trades)) return { trades: d.trades, s: { ...DEF.s, ...d.s } }; } catch {} return structuredClone(DEF); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('這台裝置無法儲存，請先匯出備份'); } }
@@ -17,21 +17,23 @@ const nextOpen = d => { do d = plus(d, 1); while (!isOpen(d)); return d; };
 const gapDays = d => (Date.parse(nextOpen(d)) - Date.parse(d)) / 864e5;
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); }
 const openT = () => S.trades.filter(t => !(t.sell > 0));
+const d1 = t => nextOpen(t.date), d2 = t => nextOpen(d1(t)), last = t => S.s.hold === 2 ? d2(t) : d1(t);   // 第一、第二個賣出日與最後期限
+const due = day => openT().filter(t => last(t) <= day);
 
 /* ---------- 頂部：現在該做什麼 ---------- */
 function sky() {
   const ph = C.phase(new Date(), hol), o = openT(), nx = ph.open && ph.m < 810 ? ph.day : nextOpen(ph.day);
-  const holdTxt = o.length ? `手上有 ${o.length} 檔` : '';
-  const longGap = ph.open && gapDays(ph.day) >= 4;
+  const holdTxt = o.length ? `手上有 ${o.length} 檔` : '', must = ph.open ? due(ph.day) : [], names = must.map(t => t.name || t.code).join('、');
+  const longGap = ph.open && gapDays(ph.day) >= 4, fresh = live && live.date === ph.day;
   const M = {
-    night: [o.length ? '08:30 起可以預掛賣單' : '今天 13:05 出名單', o.length ? `${holdTxt}，到「賣價」看怎麼掛` : '還沒到買進時間'],
-    sell: [o.length ? '現在掛賣單，09:00 開盤成交' : '現在不用動作', o.length ? `${holdTxt}，掛單價在「賣價」頁` : '沒有要賣的股票'],
-    opened: [o.length ? '還沒賣掉的，09:05 前處理' : '現在不用動作', o.length ? '回測裡，開盤後拖越久平均賠越多' : '13:05 開始出名單'],
-    wait: ['13:05 開始出名單', o.length ? `${holdTxt}還沒記錄賣出` : '13:20 前後決定買不買'],
-    buy: [longGap ? '連假前，規則是空手' : '看名單，準備買進', longGap ? '隔夜要跨太多天，風險放大' : '13:25 前掛好單，參加收盤競價'],
+    night: [o.length ? '08:30 掛目標價賣單' : '今天 13:05 出名單', o.length ? `${holdTxt}，掛單價在「賣價」頁` : '還沒到買進時間'],
+    sell: [o.length ? '現在掛目標價賣單' : '現在不用動作', o.length ? `${holdTxt}，掛單價在「賣價」頁` : '沒有要賣的股票'],
+    opened: [o.length ? '看目標價成交了沒' : '現在不用動作', o.length ? '成交了就到「賣價」記錄賣出' : '13:05 開始出名單'],
+    wait: [must.length ? `${names} 今天是最後一天` : '13:05 開始出名單', must.length ? (S.s.hold === 2 ? '13:20 還沒成交就賣掉' : '還沒成交就賣掉') : '13:20 決定今天進不進場'],
+    buy: must.length ? [`先賣掉 ${names}`, '期限到了，不管賺賠都賣'] : longGap ? ['連假前，今天空手', '隔夜要跨太多天，風險放大'] : fresh && live.final ? live.enter ? ['今天進場，買第一名', '13:25 前掛好單，參加收盤競價'] : ['今天空手', '大盤沒有下跌，不進場'] : ['等 13:20 定案', '大盤下跌才進場'],
     auction: ['收盤競價中', '13:30 一次成交，不要再改價追高'],
-    after: ['收盤了，記下今天買的', `${md(nextOpen(ph.day))}早上賣`],
-    closed: ['今天休市', `下次可以買的日子是 ${md(nx)}`]
+    after: [fresh && live.enter ? '收盤了，有買就記下來' : '今天結束了', `${md(nextOpen(ph.day))}早上 08:30 再看`],
+    closed: ['今天休市', `下一個交易日是 ${md(nx)}`]
   }[ph.k];
   $('#now-title').textContent = M[0]; $('#now-sub').textContent = M[1];
   // 13:20→隔日 09:00 的進度
@@ -47,7 +49,7 @@ async function getLive() {
   const got = await remote('live.json', j => Array.isArray(j.rows) && j.date);
   if (got) { live = got; liveErr = ''; try { localStorage.setItem(KEY + ':live', JSON.stringify(got)); } catch {} }
   else { liveErr = trk ? firstMsg() : '目前讀不到名單。確認網路後按「重新整理」。'; if (!live) try { live = JSON.parse(localStorage.getItem(KEY + ':live')); } catch {} }
-  loading = false; if (tab === 'today') today();
+  loading = false; if (tab === 'today') today(); sky();
 }
 // 名單由每日排程推到 GitHub；先走 API（約 1 分鐘內更新），被限流再走 raw（約 5 分鐘快取）
 async function remote(name, good) {
@@ -61,35 +63,35 @@ function today() {
   if (!live) { el.innerHTML = `<h2>還沒有名單</h2><p class="mut" style="margin:8px 0 16px">${loading ? '讀取中…' : esc(liveErr || '名單在交易日 13:05 到 13:26 之間每一兩分鐘更新一次。')}</p><button class="btn sec" id="re">重新整理</button>${howBuy()}`; return; }
   const fresh = live.date === ph.day, age = fresh ? Math.round((ph.m * 60 - live.at.split(':').reduce((a, x) => a * 60 + +x, 0)) / 60) : null;
   const lot = r => r.p * 1000, ok = r => !r.x && !(S.s.maxLot > 0 && lot(r) > S.s.maxLot);
-  const good = live.rows.filter(ok), pick = good.slice(0, S.s.picks), rest = good.slice(S.s.picks, S.s.picks + 6), out = live.rows.filter(r => !ok(r)).slice(0, 6);
-  const gap = gapDays(live.date), stale = fresh && ph.k !== 'after' && age > 6;
-  const warn = !fresh ? document.documentElement.dataset.demo ? `<div class="note warn"><p><b>試用版，名單是 2025/10/3 的歷史資料。</b></p><p>正式版上線後，這裡會是當天的即時名單。</p></div>` : `<div class="note warn"><p><b>這是 ${esc(md(live.date))}的舊名單，不要照著買。</b></p><p>下一份在 ${esc(md(ph.open && ph.m < 785 ? ph.day : nextOpen(ph.day)))}13:05 之後出來。</p></div>`
-    : gap >= 4 ? `<div class="note warn"><p><b>接下來連休 ${gap - 1} 天，今天空手。</b></p><p>回測裡如果連假前照買，最慘的一次開盤就虧掉超過一成。</p></div>`
-    : stale ? `<div class="note warn"><p><b>名單是 ${age} 分鐘前的。</b>下單前先對照券商報價。</p></div>` : '';
-  el.innerHTML = `<div class="row"><h2>${fresh ? '今天' : esc(md(live.date))}的前 ${S.s.picks} 名</h2><button class="link sm" id="re">${loading ? '讀取中…' : '重新整理'}</button></div>
-  <p class="mut sm"><span class="n">${esc(live.at)}</span> 報價，掃過 ${esc(live.pool)} 檔有量的上市股${live.mkt == null ? '' : `，大盤平均 <span class="n ${cls(live.mkt)}">${pct(live.mkt)}</span>`}</p>${fresh ? `<p class="sm" style="margin-top:4px">${live.final ? '<b>13:20 名次已定案</b>，之後只更新價格。' : '<b>名次還會變</b>，13:20 定案後再決定。'}</p>` : ''}<p class="sm" style="margin-top:4px"><b>實驗中，先紙上記錄。</b>這套規則最近四個月只打平，詳見「回測」。</p>${warn}
-  ${pick.length ? pick.map((r, i) => card(r, i)).join('') : '<div class="note"><p>沒有符合條件的股票，今天空手。</p></div>'}
-  ${rest.length ? `<h3 style="margin-top:26px">候補</h3><p class="mut sm">前面的買不到，或你不想碰，再往下找。</p><table><thead><tr><th>股票</th><th>現價</th><th>一張</th><th>分數</th></tr></thead><tbody>${rest.map(r => `<tr><td>${esc(r.n)} <span class="n mut">${esc(r.c)}</span></td><td class="n ${cls(r.p - r.y)}">${px(r.p)}</td><td class="n">${money(r.p / 10)} 萬</td><td class="n">${esc(r.s)}</td></tr>`).join('')}</tbody></table>` : ''}
+  const good = live.rows.filter(ok), pick = good[0], rest = good.slice(1, 6), out = live.rows.filter(r => !ok(r)).slice(0, 6);
+  const demo = document.documentElement.dataset.demo, gap = live.gap ?? gapDays(live.date), stale = fresh && !['after', 'closed'].includes(ph.k) && age > 6, m = live.mkt;
+  const verdict = gap >= 4 ? ['今天空手', `接下來連休 ${gap - 1} 天，隔夜風險太大。`] : live.enter ? [live.final ? '今天進場' : '目前會進場', `大盤平均 ${pct(m)}，下跌日才進場。`] : [live.final ? '今天空手' : '目前是空手', `大盤平均 ${pct(m)}，沒有下跌，不進場。`];
+  const note = demo ? `<div class="note warn"><p><b>試用版，名單是 2025/10/3 的歷史資料。</b></p></div>` : !fresh ? `<div class="note warn"><p><b>這是 ${esc(md(live.date))}的舊名單，不要照著買。</b></p><p>下一份在 ${esc(md(ph.open && ph.m < 785 ? ph.day : nextOpen(ph.day)))}13:05 之後出來。</p></div>` : stale ? `<div class="note warn"><p><b>名單是 ${age} 分鐘前的。</b>下單前先對照券商報價。</p></div>` : '';
+  const list = rows => `<table><thead><tr><th>股票</th><th>現價</th><th>一張</th><th>分數</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.n)} <span class="n mut">${esc(r.c)}</span></td><td class="n ${cls(r.p - r.y)}">${px(r.p)}</td><td class="n">${money(r.p / 10)} 萬</td><td class="n">${esc(r.s)}</td></tr>`).join('')}</tbody></table>`;
+  el.innerHTML = `${note}<div class="row"><h2 class="verdict">${fresh || demo ? '' : esc(md(live.date))}${verdict[0]}</h2><button class="link sm" id="re">${loading ? '讀取中…' : '重新整理'}</button></div><p style="margin-top:4px">${verdict[1]}</p>
+  <p class="mut sm" style="margin:6px 0 14px"><span class="n">${esc(live.at)}</span> 報價，掃過 ${esc(live.pool)} 檔。${live.final ? '13:20 已定案，之後只更新價格。' : '13:20 定案前還會變。'}實驗中，先紙上記錄。</p>
+  ${live.enter ? pick ? card(pick) + (rest.length ? `<details><summary>第一名買不到時的候補</summary>${list(rest)}</details>` : '') : '<div class="note"><p>沒有符合條件的股票，今天空手。</p></div>' : `<details><summary>看今天的分數排名（不進場）</summary>${list(good.slice(0, 6))}</details>`}
   ${out.length ? `<details><summary>分數高但被排除的 ${out.length} 檔</summary><ul>${out.map(r => `<li>${esc(r.n)} <span class="n">${esc(r.c)}</span>：${esc(r.x || '一張超過你的上限')}</li>`).join('')}</ul></details>` : ''}${howBuy()}`;
 }
-function card(r, i) {
-  const ch = r.p / r.y - 1;
+function card(r) {
+  const ch = r.p / r.y - 1, tg = C.targetPrice(r.p, 1000, S.s, S.s.tp);
   return `<article class="pick"><div class="row"><div class="name">${esc(r.n)}<span class="n">${esc(r.c)}</span></div><div class="px n ${cls(ch)}">${px(r.p)}<small>${pct(ch)}</small></div></div>
-  <div class="facts n"><div><b>${esc(r.s)}</b>分數（滿分 100）</div><div><b>${(100 * r.rng).toFixed(1)}%</b>今天振幅</div><div><b>${esc(r.amt)} 億</b>成交額</div><div><b>${r.on60 == null ? '–' : pct(r.on60)}</b>60 日平均隔夜漲跌</div><div><b>${money(r.p / 10)} 萬</b>一張要</div><div><b>${(100 * C.tick(r.p) / r.p).toFixed(2)}%</b>追一檔的代價</div></div>
+  <div class="facts n"><div><b>${esc(r.s)}</b>分數（滿分 100）</div><div><b>${(100 * r.rng).toFixed(1)}%</b>今天振幅</div><div><b>${esc(r.amt)} 億</b>成交額</div><div><b>${money(r.p / 10)} 萬</b>一張要</div><div><b>${px(tg)}</b>目標價</div><div><b>${(100 * C.tick(r.p) / r.p).toFixed(2)}%</b>追一檔的代價</div></div>
   <button class="btn sec" data-buy="${esc(r.c)}">我買了，記下來</button></article>`;
 }
 const howBuy = () => `<details><summary>13:25 怎麼下單</summary><p>收盤前五分鐘是收盤集合競價，所有單子在 13:30 用同一個價格成交，不用付買賣價差。</p><ul><li>這五分鐘只能下限價單。價格掛得比現價高 2～3 檔，比較容易成交；成交價仍是收盤價，不是你掛的價。</li><li>價格突然被拉高時放棄，不要追。</li><li>回測用的是整張。零股從 2026/12/7 起也在 09:00 開盤，但和整張分開撮合，買賣價可能差一截。</li></ul></details>`;
 
 /* ---------- 賣價 ---------- */
+const tpT = q => (q * 100).toFixed(q === .015 ? 1 : 0) + '%';
 function ladder(t) {
-  const e = C.isETF(t.code), be = C.targetPrice(t.buy, t.shares, S.s, 0, e), rows = [.01, .015, .02].map(q => [q, C.targetPrice(t.buy, t.shares, S.s, q, e)]);
-  const g = C.floorTick(t.buy * .99, e);
-  return `<div class="ladder"><div class="main"><span>開盤賣單掛這個價（買價 −1%）</span><b class="n">${px(g)}</b></div><div><span>保本價（含手續費與稅）</span><b class="n">${px(be)}</b></div>${rows.map(([q, p]) => `<div><span>淨賺 ${(q * 100).toFixed(q === .015 ? 1 : 0)}% 要賣到</span><span><b class="n">${px(p)}</b> <span class="n mut sm">要漲 ${((p / t.buy - 1) * 100).toFixed(2)}%</span></span></div>`).join('')}</div>`;
+  const e = C.isETF(t.code), f = q => C.targetPrice(t.buy, t.shares, S.s, q, e), up = p => `<span class="n mut sm">要漲 ${((p / t.buy - 1) * 100).toFixed(2)}%</span>`, g = f(S.s.tp);
+  return `<div class="ladder"><div class="main"><span>目標價（淨賺 ${tpT(S.s.tp)}）</span><span><b class="n">${px(g)}</b> ${up(g)}</span></div>${[0, .01, .015, .02].filter(q => q !== S.s.tp).map(q => `<div><span>${q ? `淨賺 ${tpT(q)} 要賣到` : '保本價（含手續費與稅）'}</span><span><b class="n">${px(f(q))}</b> ${up(f(q))}</span></div>`).join('')}</div>`;
 }
 function hold() {
-  const el = $('#tab-hold'), o = openT();
-  el.innerHTML = `<h2>${o.length ? `要賣的 ${o.length} 檔` : '算賣價'}</h2>${o.length ? o.map(t => `<article class="pick"><div class="row"><div class="name">${esc(t.name || t.code)}<span class="n">${esc(t.code)}</span></div><div class="n mut">${px(t.buy)} × ${money(t.shares)} 股</div></div><p class="mut sm">${esc(md(t.date))}買，${esc(md(nextOpen(t.date)))}賣</p>${ladder(t)}<div class="btns"><button class="btn sec" data-del="${esc(t.id)}">刪除</button><button class="btn" data-sell="${esc(t.id)}">記錄賣出</button></div></article>`).join('') : '<p class="mut" style="margin-top:6px">輸入買進價，立刻看到保本價和目標價。在名單按「我買了」的股票也會出現在這裡。</p>'}
-  <div class="note"><p><b>怎麼賣</b></p><p>08:30 到 09:00 只能下限價單。照上面的「開盤賣單」掛，開盤價比它高就用開盤價成交，不會賣在你掛的低價。</p><p>開盤沒成交，代表跳空跌破了，09:05 前改價賣掉，不要等反彈。</p><p>先掛 +1.5% 等成交，勝率比較好看，但沒成交的那幾筆常常大賠。真的要掛，09:05 前沒成交就賣掉。</p></div>
+  const el = $('#tab-hold'), o = openT(), ph = C.phase(new Date(), hol), day = ph.day, two = S.s.hold === 2;
+  const plan = t => { const a = d1(t), z = last(t); return day > z ? `<b class="up">已經超過期限，盡快賣掉。</b>` : day === z && ph.k === 'after' ? '<b>今天收盤了。</b>賣掉了就按「記錄賣出」；還沒賣的話，已經超過期限。' : day === z ? (two ? '<b>今天是第二天。</b>掛目標價，13:20 還沒成交就賣掉。' : '<b>今天賣。</b>掛目標價，09:05 還沒成交就賣掉。') : day === a ? '<b>今天是第一天。</b>掛目標價，沒成交就留到明天。' : `${esc(md(a))}08:30 掛目標價${two ? `，沒成交的話 ${esc(md(z))}再掛一次，13:20 還沒到就賣` : '，09:05 還沒成交就賣掉'}。`; };
+  el.innerHTML = `<h2>${o.length ? `要賣的 ${o.length} 檔` : '算賣價'}</h2>${o.length ? o.map(t => `<article class="pick"><div class="row"><div class="name">${esc(t.name || t.code)}<span class="n">${esc(t.code)}</span></div><div class="n mut">${px(t.buy)} × ${money(t.shares)} 股</div></div><p style="margin-top:6px">${plan(t)}</p>${ladder(t)}<div class="btns"><button class="btn sec" data-del="${esc(t.id)}">刪除</button><button class="btn" data-sell="${esc(t.id)}">記錄賣出</button></div></article>`).join('') : '<p class="mut" style="margin-top:6px">輸入買進價，立刻看到目標價和保本價。在名單按「我買了」的股票也會出現在這裡。</p>'}
+  <div class="note"><p><b>怎麼掛</b></p><p>08:30 到 09:00 掛限價單，價格就是目標價。開盤價比它高，會用開盤價成交，賺得更多。</p><p>兩天賣法的勝率很高，但沒賣掉的那幾筆平均賠 5～8%，最慘賠過 19%。賠小一點的做法是 09:05 沒成交就賣，可以在設定裡改。</p></div>
   <h3 style="margin-top:24px">${o.length ? '試算其他股票' : '試算'}</h3><div class="two"><label>買進價<input id="calc-buy" class="n" inputmode="decimal" placeholder="例如 86.5"></label><label>股數<input id="calc-sh" class="n" inputmode="numeric" value="1000"></label></div><div id="calc-out"></div><button class="link sm" id="add-manual">手動記一筆買進</button>`;
 }
 function calc() { const b = +$('#calc-buy').value, n = +$('#calc-sh').value; $('#calc-out').innerHTML = b > 0 && n > 0 ? ladder({ code: '1', buy: b, shares: n }) : ''; }
@@ -120,20 +122,21 @@ function why() {
   curve();
 }
 function paper() {
-  const t = trk?.rows || []; if (!t.length) return '<p class="mut sm" style="margin-top:4px">還沒有紀錄。每天的前 2 名會自動用官方收盤價買、隔天開盤價賣來記帳，不能事後修改。</p>';
-  const m = t.reduce((a, x) => a + x.r, 0) / t.length, w = t.filter(x => x.r > 0).length;
-  return `<div class="kv n"><div><b class="${cls(m)}">${pct(m)}</b>每筆平均淨報酬</div><div><b>${(100 * w / t.length).toFixed(0)}%</b>勝率（${t.length} 筆）</div></div><table><thead><tr><th>股票</th><th>收盤買</th><th>開盤賣</th><th>淨報酬</th></tr></thead><tbody>${t.slice(-10).reverse().map(x => `<tr><td>${esc(x.n)}<br><span class="sm mut n">${esc(md(x.d))}</span></td><td class="n">${px(x.b)}</td><td class="n">${px(x.s)}</td><td class="n ${cls(x.r)}">${pct(x.r)}</td></tr>`).join('')}</tbody></table>`;
+  const all = trk?.rows || [], t = all.filter(x => x.w), wait = all.length - t.length;
+  if (!all.length) return '<p class="mut sm" style="margin-top:4px">還沒有紀錄。每次進場日的第一名會自動用官方收盤價買、照兩天賣法賣來記帳，不能事後修改。</p>';
+  const avg = k => t.reduce((a, x) => a + x[k], 0) / t.length, w = t.filter(x => x.r > 0).length;
+  return `${t.length ? `<div class="kv n"><div><b class="${cls(avg('r'))}">${pct(avg('r'))}</b>兩天賣法，每筆平均</div><div><b>${(100 * w / t.length).toFixed(0)}%</b>勝率（${t.length} 筆）</div><div><b class="${cls(avg('o'))}">${pct(avg('o'))}</b>如果隔天開盤就賣</div><div><b class="${cls(Math.min(...t.map(x => x.r)))}">${pct(Math.min(...t.map(x => x.r)))}</b>最差一筆</div></div>` : ''}${wait ? `<p class="sm">${wait} 筆還在等目標價。</p>` : ''}<table><thead><tr><th>股票</th><th>買</th><th>賣</th><th>淨報酬</th></tr></thead><tbody>${all.slice(-10).reverse().map(x => `<tr><td>${esc(x.n)}<br><span class="sm mut n">${esc(md(x.d))}</span></td><td class="n">${px(x.b)}</td><td class="n">${x.w ? px(x.s) : '等待中'}</td><td class="n ${cls(x.r)}">${x.w ? pct(x.r) : '–'}</td></tr>`).join('')}</tbody></table>`;
 }
 function curve() {
   const sv = $('#curve'); if (!sv || !sv.clientWidth) return; const W = sv.clientWidth, H = 210, D = R.curve.y, n = D.length, L = 34, Rr = 8, T = 14, B = 24;
-  const lo = Math.min(0, ...D), hi = Math.max(...D), st = [10, 20, 25, 50].find(s => (hi - lo) / s <= 5) || 100, y0 = Math.floor(lo / st) * st, y1 = Math.ceil(hi / st) * st;
+  const lo = Math.min(0, ...D), hi = Math.max(...D), st = [1, 2, 5, 10, 20, 25, 50].find(s => (hi - lo) / s <= 5) || 100, y0 = Math.floor(lo / st) * st, y1 = Math.ceil(hi / st) * st;
   const X = i => L + (W - L - Rr) * i / (n - 1), Y = v => T + (H - T - B) * (1 - (v - y0) / (y1 - y0)), cut = R.curve.cut;
   let g = ''; for (let v = y0; v <= y1; v += st) g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v === 0 ? 'stroke-width="1.5"' : ''}/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
-  R.curve.x.forEach((d, i) => { if (i && d.slice(0, 4) !== R.curve.x[i - 1].slice(0, 4) || i === 0) g += `<text x="${Math.min(X(i), W - 34)}" y="${H - 6}">${d.slice(0, 4)}</text>`; });
+  let px0 = -99; R.curve.x.forEach((d, i) => { if ((i === 0 || d.slice(0, 4) !== R.curve.x[i - 1].slice(0, 4)) && X(i) - px0 > 36) { px0 = Math.min(X(i), W - 34); g += `<text x="${px0}" y="${H - 6}">${d.slice(0, 4)}</text>`; } });
   const path = (a, b) => D.slice(a, b).map((v, i) => `${i ? 'L' : 'M'}${X(a + i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
   sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  sv.innerHTML = `<rect x="${X(cut)}" y="${T}" width="${W - Rr - X(cut)}" height="${H - T - B}" fill="var(--soft)"/>${g}<path d="${path(0, cut + 1)}" fill="none" stroke="var(--ink2)" stroke-width="2"/><path d="${path(cut, n)}" fill="none" stroke="var(--act)" stroke-width="2.5"/><text x="${X(cut) + 6}" y="${T + 14}">考試期</text><line id="xh" y1="${T}" y2="${H - B}" stroke="var(--ink)" visibility="hidden"/>`;
-  const mv = e => { const r = sv.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - L) / (W - L - Rr) * (n - 1)))); const h = $('#xh'); h.setAttribute('x1', X(i)); h.setAttribute('x2', X(i)); h.setAttribute('visibility', 'visible'); $('#curve-tip').textContent = `${R.curve.x[i]}　累計 ${D[i] > 0 ? '+' : ''}${D[i].toFixed(1)} 個百分點`; };
+  sv.innerHTML = `<rect x="${X(cut)}" y="${T}" width="${W - Rr - X(cut)}" height="${H - T - B}" fill="var(--soft)"/>${g}<path d="${path(0, cut + 1)}" fill="none" stroke="var(--ink2)" stroke-width="2"/><path d="${path(cut, n)}" fill="none" stroke="var(--act)" stroke-width="2.5"/><text x="${X(cut) + 6}" y="${T + 14}">${esc(R.curve.cutLabel)}</text><line id="xh" y1="${T}" y2="${H - B}" stroke="var(--ink)" visibility="hidden"/>`;
+  const mv = e => { const r = sv.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - L) / (W - L - Rr) * (n - 1)))); const h = $('#xh'); h.setAttribute('x1', X(i)); h.setAttribute('x2', X(i)); h.setAttribute('visibility', 'visible'); $('#curve-tip').textContent = `${R.curve.x[i]}　累計 ${D[i] > 0 ? '+' : ''}${D[i].toFixed(1)} ${R.curve.unit}`; };
   sv.onpointermove = mv; sv.onpointerdown = mv;
 }
 
@@ -150,7 +153,7 @@ function buyForm(r, done) {
     S.trades.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), code, name: r ? r.n : v('f-name'), buy, shares: sh, date: d, sell: sell || null, score: r?.s ?? null, rule: r ? live.rule : null }); toast(done ? '已補記' : '已記下，到「賣價」看明天怎麼賣'); } });
 }
 function sellForm(t) { form(`<h2>賣出 ${esc(t.name || t.code)}</h2><p class="mut">買進 <span class="n">${px(t.buy)}</span>，保本價 <span class="n">${px(C.targetPrice(t.buy, t.shares, S.s, 0, C.isETF(t.code)))}</span></p><label>賣出成交價<input id="f-sell" class="n" inputmode="decimal" value="${t.sell || ''}"></label>`, { ok: '記錄賣出', save: v => { const p = +v('f-sell'); if (!validPx(p, t.code)) return '賣出價不在升降單位上，再核對一次'; t.sell = p; const r = C.pnl(t.buy, p, t.shares, S.s, C.isETF(t.code)); toast(`淨${r.net >= 0 ? '賺' : '賠'} ${money(Math.abs(r.net))} 元（${pct(r.pct)}）`); } }); }
-function settings() { const s = S.s; form(`<h2>設定</h2><div class="two"><label>手續費折數<input id="f-disc" class="n" inputmode="decimal" value="${+(s.disc * 10).toFixed(2)}"></label><label>單筆最低手續費<input id="f-min" class="n" inputmode="numeric" value="${s.minFee}"></label></div><p class="mut sm" style="margin-top:6px">2.8 折就填 2.8，沒有折扣填 10。</p><div class="two"><label>一天最多買幾檔<select id="f-picks">${[1, 2, 3].map(n => `<option ${n === s.picks ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label>一張最多多少錢（元）<input id="f-lot" class="n" inputmode="numeric" placeholder="不限" value="${s.maxLot || ''}"></label></div><p class="mut sm" style="margin-top:6px">超過上限的股票不會排進名單。</p>`, { save: v => { const d = +v('f-disc'), m = +v('f-min'), l = +(v('f-lot') || 0); if (!(d > 0 && d <= 10)) return '折數填 0.1 到 10'; if (!(m >= 0)) return '最低手續費填 0 或正數'; if (!(l >= 0)) return '一張上限填正數，或留白'; S.s = { disc: d / 10, minFee: m, maxLot: l, picks: +v('f-picks') }; toast('已儲存設定'); } }); }
+function settings() { const s = S.s; form(`<h2>設定</h2><div class="two"><label>手續費折數<input id="f-disc" class="n" inputmode="decimal" value="${+(s.disc * 10).toFixed(2)}"></label><label>單筆最低手續費<input id="f-min" class="n" inputmode="numeric" value="${s.minFee}"></label></div><p class="mut sm" style="margin-top:6px">2.8 折就填 2.8，沒有折扣填 10。</p><div class="two"><label>目標淨賺<select id="f-tp">${[.01, .015, .02].map(q => `<option value="${q}" ${q === s.tp ? 'selected' : ''}>${tpT(q)}</option>`).join('')}</select></label><label>沒到目標價<select id="f-hold"><option value="2" ${s.hold === 2 ? 'selected' : ''}>第二天 13:20 賣</option><option value="1" ${s.hold === 1 ? 'selected' : ''}>隔天 09:05 賣</option></select></label></div><div><label>一張最多多少錢（元）<input id="f-lot" class="n" inputmode="numeric" placeholder="不限" value="${s.maxLot || ''}"></label></div><p class="mut sm" style="margin-top:6px">超過上限的股票不會排進名單。</p>`, { save: v => { const d = +v('f-disc'), m = +v('f-min'), l = +(v('f-lot') || 0); if (!(d > 0 && d <= 10)) return '折數填 0.1 到 10'; if (!(m >= 0)) return '最低手續費填 0 或正數'; if (!(l >= 0)) return '一張上限填正數，或留白'; S.s = { disc: d / 10, minFee: m, maxLot: l, tp: +v('f-tp'), hold: +v('f-hold') }; toast('已儲存設定'); } }); }
 function backup(imp) {
   const text = JSON.stringify({ app: 'overnight', v: 1, at: new Date().toISOString(), ...S });
   dlg.innerHTML = `<div class="in"><h2>${imp ? '匯入備份' : '匯出備份'}</h2><p class="mut">${imp ? '貼上先前匯出的內容。會和現有紀錄合併，不會刪掉任何一筆。' : '複製這段文字，貼到備忘錄或傳給自己。'}</p><textarea id="bk" ${imp ? '' : 'readonly'}>${imp ? '' : esc(text)}</textarea><p class="err" id="f-err"></p><div class="btns"><button class="btn sec" id="f-cancel">關閉</button><button class="btn" id="bk-go">${imp ? '匯入' : '複製'}</button></div></div>`;
