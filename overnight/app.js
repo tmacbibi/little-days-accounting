@@ -74,12 +74,14 @@ function today() {
   ${out.length ? `<details><summary>分數高但被排除的 ${out.length} 檔</summary><ul>${out.map(r => `<li>${esc(r.n)} <span class="n">${esc(r.c)}</span>：${esc(r.x || '一張超過你的上限')}</li>`).join('')}</ul></details>` : ''}${howBuy()}`;
 }
 function card(r) {
-  const ch = r.p / r.y - 1, tg = C.targetPrice(r.p, 1000, S.s, S.s.tp);
+  const ch = r.p / r.y - 1, f = p => C.targetPrice(p, 1000, S.s, S.s.tp), p0 = r.p0 ?? r.p, mx = C.maxBuy(p0, r.up), over = r.p > mx;
   return `<article class="pick"><div class="row"><div class="name">${esc(r.n)}<span class="n">${esc(r.c)}</span></div><div class="px n ${cls(ch)}">${px(r.p)}<small>${pct(ch)}</small></div></div>
-  <div class="facts n"><div><b>${esc(r.s)}</b>分數（滿分 100）</div><div><b>${(100 * r.rng).toFixed(1)}%</b>今天振幅</div><div><b>${esc(r.amt)} 億</b>成交額</div><div><b>${money(r.p / 10)} 萬</b>一張要</div><div><b>${px(tg)}</b>目標價</div><div><b>${(100 * C.tick(r.p) / r.p).toFixed(2)}%</b>追一檔的代價</div></div>
+  <div class="facts n"><div><b>${esc(r.s)}</b>分數（滿分 100）</div><div><b>${(100 * r.rng).toFixed(1)}%</b>今天振幅</div><div><b>${esc(r.amt)} 億</b>成交額</div><div><b>${money(r.p / 10)} 萬</b>一張要</div><div><b>${(100 * C.tick(r.p) / r.p).toFixed(2)}%</b>追一檔的代價</div></div>
+  ${over ? `<div class="note warn"><p><b>現價已經超過上限，今天放棄這檔。</b></p></div>` : ''}<div class="ladder"><div class="main"><span>進場掛價（最高）</span><b class="n">${px(mx)}</b></div><div class="main"><span>隔日目標價（淨賺 ${tpT(S.s.tp)}）</span><b class="n">${px(f(r.p))}</b></div><div><span>如果買在最高掛價，目標價</span><b class="n">${px(f(mx))}</b></div></div>
+  <p class="mut sm" style="margin-bottom:12px">上限是 ${live.final ? '13:20 定案價' : '現價'} ${px(p0)} 加 1%。目標價先用現價估，記下實際成交價後，「賣價」頁會重算。</p>
   <button class="btn sec" data-buy="${esc(r.c)}">我買了，記下來</button></article>`;
 }
-const howBuy = () => `<details><summary>13:25 怎麼下單</summary><p>收盤前五分鐘是收盤集合競價，所有單子在 13:30 用同一個價格成交，不用付買賣價差。</p><ul><li>這五分鐘只能下限價單。價格掛得比現價高 2～3 檔，比較容易成交；成交價仍是收盤價，不是你掛的價。</li><li>價格突然被拉高時放棄，不要追。</li><li>回測用的是整張。零股從 2026/12/7 起也在 09:00 開盤，但和整張分開撮合，買賣價可能差一截。</li></ul></details>`;
+const howBuy = () => `<details><summary>13:25 怎麼下單</summary><p>收盤前五分鐘是收盤集合競價，所有單子在 13:30 用同一個價格成交，不用付買賣價差。</p><ul><li>這五分鐘只能下限價單。照「進場掛價（最高）」掛，成交價是 13:30 的收盤價，通常比你掛的低。</li><li>現價超過進場掛價就放棄。回測裡約 95% 的日子，13:20 到 13:25 的漲幅在 1% 以內。</li><li>回測用的是整張。零股從 2026/12/7 起也在 09:00 開盤，但和整張分開撮合，買賣價可能差一截。</li></ul></details>`;
 
 /* ---------- 賣價 ---------- */
 const tpT = q => (q * 100).toFixed(q === .015 ? 1 : 0) + '%';

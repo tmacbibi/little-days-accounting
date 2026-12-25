@@ -206,6 +206,9 @@ def live_once(prep,R,today,frozen=None):
     enter=mkt is not None and mkt<R['enterMktBelow'] and gap<=R['maxGapDays']
     return dict(date=today,at=at,asked=len(codes),got=len(q),pool=n,ok=bool(rows) and len(q)>=.8*len(codes),final=False,prepAsOf=prep['asOf'],nextSession=prep['nextSession'],
         mkt=round(mkt,5) if ret else None,enter=enter,gap=gap,rule=R['id'],rows=rows)
+def freeze(r):
+    for x in r['rows']:x['p0']=x['p']        # 定案價：進場上限以它為準，不跟著現價往上跑
+    return r
 def live(root,publish):
     prep=json.loads((root/'prep.json').read_text(encoding='utf-8'));R=rules();today=now().date().isoformat()
     if now().weekday()>4 or today in closed():print('休市');return
@@ -217,7 +220,7 @@ def live(root,publish):
     while hm()<806:                         # 13:26 結束
         t0=time.time();r=live_once(prep,R,today,fz)
         if r['ok']:
-            if not fz and r['at']>='13:19:30':r['final']=True;r['finalAt']=r['at'];fz=r
+            if not fz and r['at']>='13:19:30':r['final']=True;r['finalAt']=r['at'];fz=freeze(r)
             (root/'live.json').write_text(json.dumps(r,ensure_ascii=False,separators=(',',':')),encoding='utf-8');publish()
         print(r['at'],r['got'],'/',r['asked'],'final' if r['final'] else '','ok' if r['ok'] else '報價不足，不發布',flush=True)
         time.sleep(max(5,70-(time.time()-t0)))

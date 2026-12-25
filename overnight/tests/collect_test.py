@@ -45,6 +45,8 @@ lv('2026-12-24','2026-12-28',True);X.eod(root,60);assert len(json.loads((root/'t
 R=X.rules();P=dict(asOf='2026-12-23',nextSession='2026-12-25',blocked={},stocks={str(1000+i):dict(n='x',c=100,amt20=1e9,on60=0) for i in range(1,60)})
 def fake(sign):X.poll=lambda codes,size=80:{c:dict(p=100+sign*(1+int(c)%3),y=100,o=100,h=104,l=96,v=5000000+int(c)*1000,ask=101,bid=100,up=110,dn=90,t='13:20:00',d='20261224') for c in codes}
 fake(-1);a=X.live_once(P,R,'2026-12-24');assert a['ok'] and a['enter'] is True and a['mkt']<0
+fz=X.freeze(a);X.poll=lambda codes,size=80:{c:dict(p=105,y=100,o=100,h=105,l=96,v=6000000,ask=105,bid=104,up=110,dn=90,t='13:24:00',d='20261224') for c in codes}
+z=X.live_once(P,R,'2026-12-24',fz)['rows'][0];assert z['p']==105 and z['p0']<100,z
 fake(1);assert X.live_once(P,R,'2026-12-24')['enter'] is False
 fake(-1);assert X.live_once({**P,'nextSession':'2026-12-28'},R,'2026-12-24')['enter'] is False   # 連假前空手
 assert X.ceil_tick(102.39)==102.5 and X.ceil_tick(49.92)==49.95 and X.ceil_tick(100)==100

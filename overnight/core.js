@@ -23,6 +23,8 @@ export function targetPrice(buy, shares, s, pct = 0, etf = false) {
   for (let i = 0; i < 400; i++) { if (pnl(buy, p, shares, s, etf).pct >= pct - 1e-9) return p; p = ceilTick(p + tick(p, etf) * 0.5, etf); }
   return p;
 }
+// 進場最高掛價：定案價 +1%，向下取到檔位，且不超過漲停價
+export const maxBuy = (p0, up, etf = false) => Math.min(floorTick(p0 * 1.01, etf), up || Infinity);
 export function limits(ref, etf = false) { return { up: floorTick(ref * 1.1, etf), down: ceilTick(ref * 0.9, etf) }; }
 export function stats(trades, s) {
   const c = trades.filter(t => t.sell > 0).map(t => ({ ...t, ...pnl(t.buy, t.sell, t.shares, s, isETF(t.code)) }));

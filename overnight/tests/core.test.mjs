@@ -16,4 +16,5 @@ const st=C.stats([{code:'2330',buy:100,sell:102,shares:1000},{code:'2330',buy:10
 assert.equal(st.n,2);assert.ok(st.win===.5&&st.mean<0&&st.needWin>.6);
 const T=x=>new Date(x+'+08:00');
 assert.equal(C.phase(T('2026-12-24T13:12:00')).k,'buy');assert.equal(C.phase(T('2026-12-24T08:40:00')).k,'sell');assert.equal(C.phase(T('2026-12-26T13:12:00')).k,'closed');assert.equal(C.phase(T('2026-12-25T09:30:00'),new Set(['2026-12-25'])).k,'closed');assert.equal(C.phase(T('2026-12-24T13:27:00')).k,'auction');assert.equal(C.phase(T('2026-12-24T23:59:00')).day,'2026-12-24');
+assert.equal(C.maxBuy(95.6,102),96.5);assert.equal(C.maxBuy(459.5,489.5),464);assert.equal(C.maxBuy(109.5,110),110);assert.equal(C.maxBuy(1000,1100),1010);
 console.log('core ok');
