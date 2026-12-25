@@ -28,6 +28,10 @@ jobs:
         run: if git fetch --depth 1 origin overnight-live; then git show FETCH_HEAD:live.json > ../data/live.json || rm -f ../data/live.json; fi
       - name: Collect official data
         run: python3 overnight/collector/collect.py eod ../data 75
+      - name: Self-test the intraday quote path (only when code changes)
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: python3 overnight/collector/collect.py probe ../data
       - name: Save
         run: |
           cd ../data

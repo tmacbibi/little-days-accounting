@@ -242,6 +242,9 @@ def track(root,R):
 if __name__=='__main__':
     root=pathlib.Path(sys.argv[2])
     if sys.argv[1]=='eod':eod(root,int(sys.argv[3]) if len(sys.argv)>3 else 75)
+    elif sys.argv[1]=='probe':            # 收盤後自我測試：用最近收盤日的最後報價走一次盤中流程，不發布名單
+        p=json.loads((root/'prep.json').read_text(encoding='utf-8'));t0=time.time();r=live_once(p,rules(),p['asOf'])
+        r.update(seconds=round(time.time()-t0,1),testedAt=now().isoformat(timespec='seconds'));(root/'probe.json').write_text(json.dumps(r,ensure_ascii=False,indent=0),encoding='utf-8');print('probe',r['got'],'/',r['asked'],r['ok'])
     elif sys.argv[1]=='live':
         import subprocess
         live(root,lambda:subprocess.run(['bash',str(HERE/'collector'/'publish_live.sh'),str(root)],check=False))

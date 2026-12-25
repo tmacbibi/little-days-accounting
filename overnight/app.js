@@ -41,11 +41,12 @@ function sky() {
 }
 
 /* ---------- 名單 ---------- */
+const firstMsg = () => { const ph = C.phase(new Date(), hol); return `第一份名單會在 ${md(ph.open && ph.m < 785 ? ph.day : nextOpen(ph.day))}13:05 之後出現。`; };
 async function getLive() {
   loading = true; if (tab === 'today') today();
   const got = await remote('live.json', j => Array.isArray(j.rows) && j.date);
   if (got) { live = got; liveErr = ''; try { localStorage.setItem(KEY + ':live', JSON.stringify(got)); } catch {} }
-  else { liveErr = '目前讀不到名單。確認網路後按「重新整理」。'; if (!live) try { live = JSON.parse(localStorage.getItem(KEY + ':live')); } catch {} }
+  else { liveErr = trk ? firstMsg() : '目前讀不到名單。確認網路後按「重新整理」。'; if (!live) try { live = JSON.parse(localStorage.getItem(KEY + ':live')); } catch {} }
   loading = false; if (tab === 'today') today();
 }
 // 名單由每日排程推到 GitHub；先走 API（約 1 分鐘內更新），被限流再走 raw（約 5 分鐘快取）
@@ -66,7 +67,7 @@ function today() {
     : gap >= 4 ? `<div class="note warn"><p><b>接下來連休 ${gap - 1} 天，今天空手。</b></p><p>回測裡如果連假前照買，最慘的一次開盤就虧掉超過一成。</p></div>`
     : stale ? `<div class="note warn"><p><b>名單是 ${age} 分鐘前的。</b>下單前先對照券商報價。</p></div>` : '';
   el.innerHTML = `<div class="row"><h2>${fresh ? '今天' : esc(md(live.date))}的前 ${S.s.picks} 名</h2><button class="link sm" id="re">${loading ? '讀取中…' : '重新整理'}</button></div>
-  <p class="mut sm"><span class="n">${esc(live.at)}</span> 報價，掃過 ${esc(live.pool)} 檔有量的上市股${live.mkt == null ? '' : `，大盤平均 <span class="n ${cls(live.mkt)}">${pct(live.mkt)}</span>`}</p>${fresh ? `<p class="sm" style="margin-top:4px">${live.final ? '<b>13:20 名次已定案</b>，之後只更新價格。' : '<b>名次還會變</b>，13:20 定案後再決定。'}</p>` : ''}${warn}
+  <p class="mut sm"><span class="n">${esc(live.at)}</span> 報價，掃過 ${esc(live.pool)} 檔有量的上市股${live.mkt == null ? '' : `，大盤平均 <span class="n ${cls(live.mkt)}">${pct(live.mkt)}</span>`}</p>${fresh ? `<p class="sm" style="margin-top:4px">${live.final ? '<b>13:20 名次已定案</b>，之後只更新價格。' : '<b>名次還會變</b>，13:20 定案後再決定。'}</p>` : ''}<p class="sm" style="margin-top:4px"><b>實驗中，先紙上記錄。</b>這套規則最近四個月只打平，詳見「回測」。</p>${warn}
   ${pick.length ? pick.map((r, i) => card(r, i)).join('') : '<div class="note"><p>沒有符合條件的股票，今天空手。</p></div>'}
   ${rest.length ? `<h3 style="margin-top:26px">候補</h3><p class="mut sm">前面的買不到，或你不想碰，再往下找。</p><table><thead><tr><th>股票</th><th>現價</th><th>一張</th><th>分數</th></tr></thead><tbody>${rest.map(r => `<tr><td>${esc(r.n)} <span class="n mut">${esc(r.c)}</span></td><td class="n ${cls(r.p - r.y)}">${px(r.p)}</td><td class="n">${money(r.p / 10)} 萬</td><td class="n">${esc(r.s)}</td></tr>`).join('')}</tbody></table>` : ''}
   ${out.length ? `<details><summary>分數高但被排除的 ${out.length} 檔</summary><ul>${out.map(r => `<li>${esc(r.n)} <span class="n">${esc(r.c)}</span>：${esc(r.x || '一張超過你的上限')}</li>`).join('')}</ul></details>` : ''}${howBuy()}`;
@@ -114,7 +115,7 @@ function why() {
   ${R.bars.map(b => `<h3>${esc(b.title)}</h3><p class="mut sm">${esc(b.sub)}</p><div class="fig">${bar(b.rows, f2, b.lo, b.hi)}${b.note ? `<p class="cap">${esc(b.note)}</p>` : ''}</div>`).join('')}
   <h3>上線後的紙上成績</h3>${paper()}
   <h3 style="margin-top:26px">規則</h3><ul style="padding-left:1.2em;margin:8px 0 20px">${R.ruleText.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-  <h3>數字</h3><table style="margin-bottom:20px"><thead><tr>${R.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${R.table.rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <h3>數字</h3><table class="wide" style="margin-bottom:20px"><thead><tr>${R.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${R.table.rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
   ${R.more.map(d => `<details><summary>${esc(d.q)}</summary>${d.a.map(p => `<p>${esc(p)}</p>`).join('')}</details>`).join('')}`;
   curve();
 }
@@ -172,5 +173,5 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { sk
 setInterval(() => { sky(); if (!document.hidden && !dlg.open && ['buy', 'auction'].includes(C.phase(new Date(), hol).k)) getLive(); }, 60000);
 const j = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 render();
-Promise.all([j('holidays.json'), j('data/research.json')]).then(([h, r]) => { if (h) hol = new Set(h.closed); R = r; render(); getLive(); remote('track.json', x => Array.isArray(x.rows)).then(x => { trk = x; if (tab === 'why') why(); }); });
+Promise.all([j('holidays.json'), j('data/research.json')]).then(([h, r]) => { if (h) hol = new Set(h.closed); R = r; render(); getLive(); remote('track.json', x => Array.isArray(x.rows)).then(x => { trk = x; if (x && !live) liveErr = firstMsg(); if (tab === 'why') why(); if (tab === 'today') today(); }); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
