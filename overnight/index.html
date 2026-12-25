@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>隔日沖工作台</title>
+<meta name="description" content="台股隔日沖選股名單、賣價計算與交易日誌">
+<meta name="theme-color" content="#252B57">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="隔日沖">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="sky"><div class="wrap">
+  <div class="top"><h1>隔日沖工作台</h1><button class="gear" id="open-settings" aria-label="設定"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div>
+  <svg class="arc" viewBox="0 0 360 96" role="img" aria-label="從下午一點二十分買進到隔天九點賣出的時間軸">
+    <path d="M58 66C120 6 240 6 302 66" fill="none" stroke="#6E77B5" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <path id="arc-done" d="M58 66C120 6 240 6 302 66" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+    <circle cx="58" cy="66" r="5" fill="#fff"/><circle cx="302" cy="66" r="5" fill="#fff"/>
+    <g id="arc-dot"><circle r="10" fill="#252B57" stroke="#fff" stroke-width="2.5"/><path d="M3.6 2.6A5.2 5.2 0 0 1-2.4-4.4 5.2 5.2 0 1 0 3.6 2.6Z" fill="#fff"/></g>
+    <text class="t" x="18" y="92">13:20</text><text x="64" y="91">買</text><text class="t" x="278" y="92">09:00</text><text x="331" y="91">賣</text>
+  </svg>
+  <p class="now" id="now-title"></p><p id="now-sub"></p>
+</div></header>
+<main class="wrap">
+  <section id="tab-today"></section>
+  <section id="tab-hold" hidden></section>
+  <section id="tab-log" hidden></section>
+  <section id="tab-why" hidden></section>
+</main>
+<nav class="tabs" aria-label="主選單"><div role="tablist">
+  <button role="tab" data-tab="today" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h9M5 18h5"/></svg>名單</button>
+  <button role="tab" data-tab="hold" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 9l5-5 5 5M5 20h14"/></svg>賣價</button>
+  <button role="tab" data-tab="log" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 9h6M9 13h6"/></svg>日誌</button>
+  <button role="tab" data-tab="why" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 15l4-5 3 3 5-7"/></svg>回測</button>
+</div></nav>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

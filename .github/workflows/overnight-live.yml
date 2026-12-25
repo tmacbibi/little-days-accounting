@@ -1,0 +1,22 @@
+name: Overnight app - intraday list
+on:
+  workflow_dispatch:
+  schedule:
+    # 台灣 12:11 / 12:41 啟動後等到 13:05（GitHub 排程常延遲，所以提早並排兩次）
+    - cron: '11 4 * * 1-5'
+    - cron: '41 4 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: overnight-live
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open data branch
+        run: git fetch --depth 1 origin overnight-data && git worktree add -B overnight-data ../data FETCH_HEAD
+      - name: Poll quotes and publish until 13:26
+        run: python3 overnight/collector/collect.py live ../data
