@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T20:20:31.400Z",
+  "generatedAt": "2026-12-29T15:57:59.834Z",
   "sourceStatus": {
     "TWSE": "ok: twse.com.tw MI_INDEX",
     "TPEx": "ok: tpex.org.tw mainboard_quotes"
   },
   "marketTradeDates": {
-    "TWSE": "2026-12-28",
-    "TPEx": "2026-12-28"
+    "TWSE": "2026-12-29",
+    "TPEx": "2026-12-29"
   },
   "marketFreshness": {
     "TWSE": "fresh",
@@ -11634,6 +11634,12 @@
       "symbol": "6598",
       "name": "ABC-KY",
       "market": "TWSE",
+      "securityType": "stock"
+    },
+    {
+      "symbol": "6599",
+      "name": "普達系統",
+      "market": "TPEx",
       "securityType": "stock"
     },
     {
@@ -76149,6 +76155,12 @@
       "securityType": "stock"
     },
     {
+      "symbol": "7762",
+      "name": "吉晟生",
+      "market": "TPEx",
+      "securityType": "stock"
+    },
+    {
       "symbol": "7765",
       "name": "中華資安",
       "market": "TWSE",
@@ -76416,6 +76428,12 @@
       "symbol": "7874",
       "name": "禾碩康-KY",
       "market": "TWSE",
+      "securityType": "stock"
+    },
+    {
+      "symbol": "7881",
+      "name": "科明",
+      "market": "TPEx",
       "securityType": "stock"
     },
     {
