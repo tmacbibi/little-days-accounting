@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T17:10:39.164Z",
+  "generatedAt": "2026-12-30T16:57:14.758Z",
   "sourcePolicy": "official-only",
   "coverage": {
     "etf": "ex-date + record-date + expected payment date + per-unit distribution",
@@ -17,7 +17,7 @@
       "id": "TWSE_OPENAPI_TWT48U_ALL",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
       "status": "ok",
-      "rows": 4
+      "rows": 5
     }
   ],
   "warnings": [],
@@ -6306,7 +6306,7 @@
       "exDate": "2027-01-04",
       "recordDate": "2027-01-10",
       "expectedPayDate": "2027-01-28",
-      "perShare": null,
+      "perShare": 0.138,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6318,7 +6318,7 @@
       "exDate": "2027-01-04",
       "recordDate": "2027-01-10",
       "expectedPayDate": "2027-01-26",
-      "perShare": null,
+      "perShare": 0.15,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6330,7 +6330,7 @@
       "exDate": "2027-01-04",
       "recordDate": "2027-01-10",
       "expectedPayDate": "2027-01-26",
-      "perShare": null,
+      "perShare": 0.085,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
     },
@@ -6405,6 +6405,18 @@
       "perShare": null,
       "source": "TWSE_ETFORTUNE",
       "sourceUrl": "https://www.twse.com.tw/zh/ETFortune/dividendList"
+    },
+    {
+      "symbol": "6931",
+      "name": "青松健康",
+      "market": "TWSE",
+      "securityType": "stock",
+      "exDate": "2027-01-18",
+      "recordDate": "",
+      "expectedPayDate": "",
+      "perShare": 0.12,
+      "source": "TWSE_OPENAPI_TWT48U_ALL",
+      "sourceUrl": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL"
     }
   ]
 }
