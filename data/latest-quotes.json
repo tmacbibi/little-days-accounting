@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T17:30:54.704Z",
+  "generatedAt": "2027-01-01T16:05:19.749Z",
   "quality": "ok",
   "expectedTradeDate": "2026-12-31",
   "sourceStatus": {
@@ -25,7 +25,7 @@
       "value": 302.22,
       "change": 2.26,
       "changePct": 0.7534337911721561,
-      "isStale": false
+      "isStale": true
     },
     {
       "code": "TAIEX",
